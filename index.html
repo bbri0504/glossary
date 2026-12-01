@@ -173,6 +173,21 @@ footer{font-size:12.5px;color:var(--sub);text-align:center}
 .toast{background:var(--navy);color:var(--on)}
 .tip span{background:var(--navy);color:var(--on)}
 ::selection{background:rgba(154,123,214,.35)}
+/* 자동 재생 움직임 */
+.autotag{position:absolute;top:6px;right:8px;font-size:10.5px;color:var(--sub);pointer-events:none}
+#mdl,#tst{min-height:120px}
+.pressing{transform:scale(.92)!important;filter:brightness(1.25)}
+button{transition:transform .12s, filter .12s}
+.modalbg{animation:fadein .25s ease-out}
+.modalbg .modal{animation:popin .28s cubic-bezier(.2,.9,.3,1.2)}
+.modalbg.out{animation:fadeout .25s ease-in forwards}
+.toast{animation:toastin .3s ease-out}
+.toast.out{animation:toastout .3s ease-in forwards}
+@keyframes fadein{from{opacity:0}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes popin{from{transform:scale(.85);opacity:0}}
+@keyframes toastin{from{transform:translate(-50%,16px);opacity:0}}
+@keyframes toastout{to{transform:translate(-50%,16px);opacity:0}}
 /* 관리자 편집 (주소 끝 #edit 일 때만) */
 .adm{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:var(--card);border:1px solid var(--navy);border-radius:12px;padding:8px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);font-size:13px}
 .adm[hidden]{display:none}
@@ -577,35 +592,62 @@ body.editing{padding-bottom:80px}
     var rows = [].slice.call(tb.tBodies[0].rows).sort(function(a, b){ var x = parseFloat(a.cells[c].textContent), y = parseFloat(b.cells[c].textContent); return asc[c] ? x - y : y - x; });
     rows.forEach(function(r){ tb.tBodies[0].appendChild(r); }); });
 
-  var md = document.getElementById('mdl');
-  document.getElementById('mdlOpen').addEventListener('click', function(){
+  // 누르는 모습을 보여 주는 가짜 클릭 표시
+  function press(btn){ if(!btn) return; btn.classList.add('pressing'); setTimeout(function(){ btn.classList.remove('pressing'); }, 350); }
+
+  var md = document.getElementById('mdl'), mdBtn = document.getElementById('mdlOpen');
+  function openModal(auto){
+    var old = md.querySelector('.modalbg'); if(old) old.remove();
     var bg = document.createElement('div'); bg.className = 'modalbg';
     bg.innerHTML = '<div class="modal" role="dialog" aria-label="상세"><b>상품 A 상세</b><div style="color:var(--sub);margin:4px 0 8px">광고비 12만 · 매출 48만</div><button class="btnp" type="button">닫기</button></div>';
-    md.appendChild(bg); bg.querySelector('button').focus();
-    bg.addEventListener('click', function(e){ if(e.target === bg || e.target.tagName === 'BUTTON') bg.remove(); });
-  });
+    md.appendChild(bg); if(!auto) bg.querySelector('button').focus();
+    function close(){ if(!bg.parentNode) return; bg.classList.add('out'); setTimeout(function(){ bg.remove(); }, 250); }
+    bg.addEventListener('click', function(e){ if(e.target === bg || e.target.tagName === 'BUTTON') close(); });
+    if(auto) setTimeout(function(){ press(bg.querySelector('.modal button')); setTimeout(close, 300); }, 2200);
+  }
+  mdBtn.addEventListener('click', function(){ openModal(false); });
 
-  var ts = document.getElementById('tst');
-  document.getElementById('tstBtn').addEventListener('click', function(){
+  var ts = document.getElementById('tst'), tsBtn = document.getElementById('tstBtn');
+  function showToast(){
     var old = ts.querySelector('.toast'); if(old) old.remove();
-    var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = '저장했어요'; ts.appendChild(t);
-    setTimeout(function(){ t.remove(); }, 1800);
-  });
+    var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = '✓ 저장했어요'; ts.appendChild(t);
+    setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); }, 300); }, 1800);
+  }
+  tsBtn.addEventListener('click', showToast);
 
   // API: 요청 → 잠깐 기다림 → 응답
   var apiBtn = document.getElementById('apiBtn'), apiOut = document.getElementById('apiOut');
-  apiBtn.addEventListener('click', function(){
+  function callApi(){
     apiOut.className = 'code empty'; apiOut.textContent = '요청 보내는 중…';
-    setTimeout(function(){ apiOut.className = 'code pop'; apiOut.textContent = '{\n  "상품번호": 12345,\n  "상품명": "가방",\n  "가격": 120000,\n  "재고": 3\n}'; }, 600);
-  });
+    setTimeout(function(){ apiOut.className = 'code pop'; apiOut.textContent = '{\n  "상품번호": 12345,\n  "상품명": "가방",\n  "가격": 120000,\n  "재고": 3\n}'; }, 700);
+  }
+  apiBtn.addEventListener('click', callApi);
 
   // 웹훅: 버튼을 누르면 알림이 "알아서" 도착
-  var whOut = document.getElementById('whOut'), n = 0;
-  document.getElementById('whBtn').addEventListener('click', function(){
+  var whOut = document.getElementById('whOut'), whBtn = document.getElementById('whBtn'), n = 0;
+  function hook(){
     n++; var p = document.createElement('div'); p.className = 'ping pop'; p.setAttribute('role','status');
     p.textContent = '📩 웹훅 도착: 새 주문 #' + (1000 + n);
     whOut.innerHTML = ''; whOut.appendChild(p);
-  });
+  }
+  whBtn.addEventListener('click', hook);
+
+  // 자동 재생: 화면에 보이는 동안 몇 초마다 "누르는 모습"부터 결과까지 저절로 보여 준다. 직접 누르면 잠깐 멈춤
+  function autoplay(box, btn, run, every){
+    var visible = false, pausedUntil = 0, label = document.createElement('span');
+    label.className = 'autotag'; label.textContent = '▶ 자동 재생 중 · 직접 눌러 봐도 돼요'; box.appendChild(label);
+    btn.addEventListener('click', function(e){ if(e.isTrusted) pausedUntil = Date.now() + 8000; });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.5}).observe(box);
+    else visible = true;
+    setInterval(function(){
+      if(!visible || Date.now() < pausedUntil || document.hidden || document.body.classList.contains('editing')) return;
+      press(btn); setTimeout(run, 300);
+    }, every);
+  }
+  autoplay(md, mdBtn, function(){ openModal(true); }, 4200);
+  autoplay(ts, tsBtn, showToast, 3200);
+  autoplay(apiBtn.parentNode, apiBtn, callApi, 3800);
+  autoplay(document.getElementById('wh'), whBtn, hook, 3000);
 
   // 마스킹
   var mk = document.getElementById('mk'), mkT = document.getElementById('mkT'), mkOut = document.getElementById('mkOut');
