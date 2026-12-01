@@ -173,6 +173,19 @@ footer{font-size:12.5px;color:var(--sub);text-align:center}
 .toast{background:var(--navy);color:var(--on)}
 .tip span{background:var(--navy);color:var(--on)}
 ::selection{background:rgba(154,123,214,.35)}
+/* 관리자 편집 (주소 끝 #edit 일 때만) */
+.adm{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:var(--card);border:1px solid var(--navy);border-radius:12px;padding:8px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);font-size:13px}
+.adm[hidden]{display:none}
+.adm input[type=password]{width:220px;max-width:50vw}
+.adm .ab{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:7px;padding:4px 9px;font-size:13px;font-weight:700}
+.adm .ab:hover{border-color:var(--navy)}
+.adm .ab.main{background:var(--navy);color:var(--on);border-color:var(--navy)}
+.adm label{display:flex;align-items:center;gap:4px;color:var(--sub)}
+.adm input[type=color]{width:26px;height:24px;border:0;padding:0;background:none}
+.adm .msg{color:var(--sub);font-size:12px}
+body.editing [contenteditable="true"]{outline:1px dashed rgba(154,123,214,.6);outline-offset:2px;border-radius:3px;cursor:text}
+body.editing [contenteditable="true"]:focus{outline:1.5px solid var(--navy)}
+body.editing{padding-bottom:80px}
 </style>
 </head>
 <body>
@@ -608,6 +621,7 @@ footer{font-size:12.5px;color:var(--sub);text-align:center}
     h.replaceChild(b, h.firstChild); h.insertBefore(document.createTextNode(' '), b.nextSibling);
     h.parentNode.setAttribute('data-k', (name + ' ' + en + ' ' + h.parentNode.textContent).toLowerCase());
     b.addEventListener('click', function(){
+      if(document.body.classList.contains('editing')) return;
       var txt = name + (en ? ' (' + en.split('·')[0].trim() + ')' : '');
       function done(){ b.classList.add('ok'); setTimeout(function(){ b.classList.remove('ok'); }, 1200); }
       function sel(){ var r = document.createRange(); r.selectNodeContents(b); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
@@ -626,7 +640,7 @@ footer{font-size:12.5px;color:var(--sub);text-align:center}
   }
   q.addEventListener('input', find);
   document.addEventListener('keydown', function(e){
-    if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+    if(e.key === '/' && document.activeElement !== q && !(e.target && e.target.isContentEditable)){ e.preventDefault(); q.focus(); }
     if(e.key === 'Escape' && document.activeElement === q){ q.value = ''; find(); q.blur(); }
   });
 
@@ -636,6 +650,87 @@ footer{font-size:12.5px;color:var(--sub);text-align:center}
     [].forEach.call(dg.children, function(c){ c.classList.remove('over'); }); o.classList.add('over'); });
   dg.addEventListener('drop', function(e){ var o = e.target.closest('#drg > div'); e.preventDefault(); if(o && cur && o !== cur) dg.insertBefore(cur, o); });
   dg.addEventListener('dragend', function(){ if(cur) cur.style.opacity = 1; cur = null; [].forEach.call(dg.children, function(c){ c.classList.remove('over'); }); });
+})();
+</script>
+
+<div class="adm" id="adm" hidden></div>
+<script>
+/* 관리자 편집: 주소 끝이 #edit 일 때만 켜진다.
+   저장 권한은 깃허브가 판정한다(이 저장소에 쓰기 권한이 있는 열쇠만 저장 성공). 열쇠는 이 브라우저에만 보관. */
+(function(){
+  if(location.hash.indexOf('edit') < 0) return;
+  var REPO = 'bbri0504/glossary', FILE = 'index.html', KEY = 'glossary_admin_key', API = 'https://api.github.com/repos/' + REPO;
+  var adm = document.getElementById('adm'); adm.hidden = false;
+  // 고칠 수 있는 글자 칸. 원본 파일에서도 같은 순서로 찾는다.
+  var SEL = ['.hero h1', '.hero p', '.grp > h2', '.grp > p', '.t .mean', '.t .used span', '.t .say', 'footer'];
+  function getKey(){ try{ return localStorage.getItem(KEY) || ''; }catch(e){ return ''; } }
+  function setKey(v){ try{ v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); }catch(e){} }
+  function gh(path, opt){ opt = opt || {}; opt.headers = Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer ' + getKey()}, opt.headers || {});
+    return fetch(path, opt).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.message || ('HTTP ' + r.status)); e.status = r.status; throw e; } return j; }); }); }
+  function msg(t){ var m = adm.querySelector('.msg'); if(m) m.textContent = t; }
+
+  function loginView(note){
+    adm.innerHTML = '<b>관리자</b><input class="inp" type="password" placeholder="깃허브 열쇠 붙여 넣기" aria-label="깃허브 열쇠" autocomplete="off"><button class="ab main" type="button">편집 켜기</button><span class="msg"></span>';
+    var inp = adm.querySelector('input'), go = adm.querySelector('button');
+    function tryKey(){ var v = inp.value.trim(); if(!v) return; setKey(v); check(); }
+    go.addEventListener('click', tryKey); inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') tryKey(); });
+    if(note) msg(note);
+  }
+  function check(){
+    msg('확인 중…');
+    gh(API).then(function(r){
+      if(r.permissions && !r.permissions.push){ setKey(''); loginView('이 열쇠로는 저장할 수 없어요'); return; }
+      editView();
+    }, function(e){ setKey(''); loginView(e.status === 401 ? '열쇠가 맞지 않거나 만료됐어요' : '확인 실패: ' + e.message); });
+  }
+
+  function editView(){
+    document.body.classList.add('editing');
+    var els = [];
+    SEL.forEach(function(s){ [].forEach.call(document.querySelectorAll(s), function(el){ el.contentEditable = 'true'; els.push(el); }); });
+    [].forEach.call(document.querySelectorAll('.t h3 .nm'), function(el){ el.contentEditable = 'true'; });
+    adm.innerHTML = '<b>편집 중</b>'
+      + '<button class="ab" type="button" data-c="bold"><b>굵게</b></button>'
+      + '<label>글자색 <input type="color" value="#ae95dc" data-c="foreColor"></label>'
+      + '<label>형광펜 <input type="color" value="#4e4170" data-c="hiliteColor"></label>'
+      + '<button class="ab" type="button" data-c="removeFormat">서식 지우기</button>'
+      + '<button class="ab" type="button" data-c="undo">되돌리기</button>'
+      + '<button class="ab main" type="button" id="admSave">저장</button>'
+      + '<button class="ab" type="button" id="admOut">열쇠 지우기</button>'
+      + '<span class="msg">글자를 눌러서 고치세요</span>';
+    adm.addEventListener('mousedown', function(e){ if(e.target.closest('button')) e.preventDefault(); }); // 선택 영역 유지
+    [].forEach.call(adm.querySelectorAll('button[data-c]'), function(b){ b.addEventListener('click', function(){ document.execCommand(b.getAttribute('data-c'), false, null); }); });
+    [].forEach.call(adm.querySelectorAll('input[type=color]'), function(c){ c.addEventListener('input', function(){ document.execCommand('styleWithCSS', false, true); document.execCommand(c.getAttribute('data-c'), false, c.value); }); });
+    document.getElementById('admOut').addEventListener('click', function(){ setKey(''); location.reload(); });
+    document.getElementById('admSave').addEventListener('click', save);
+    window.addEventListener('beforeunload', function(e){ if(dirty){ e.preventDefault(); e.returnValue = ''; } });
+    var dirty = false; document.addEventListener('input', function(e){ if(e.target.isContentEditable) dirty = true; });
+
+    function clean(html){ return html.replace(/\s*contenteditable="true"/g, ''); }
+    function save(){
+      msg('저장 중…');
+      gh(API + '/contents/' + FILE + '?ref=main').then(function(f){
+        var src = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), function(c){ return c.charCodeAt(0); }));
+        var doc = new DOMParser().parseFromString(src, 'text/html'), bad = false;
+        SEL.forEach(function(s){
+          var live = document.querySelectorAll(s), orig = doc.querySelectorAll(s);
+          if(live.length !== orig.length){ bad = true; return; }
+          [].forEach.call(live, function(el, i){ orig[i].innerHTML = clean(el.innerHTML); });
+        });
+        var liveN = document.querySelectorAll('.t h3 .nm'), origH = doc.querySelectorAll('.t h3');
+        if(liveN.length !== origH.length) bad = true;
+        else [].forEach.call(liveN, function(el, i){ var t = origH[i].firstChild; if(t && t.nodeType === 3) t.textContent = el.textContent.trim() + ' '; });
+        if(bad) throw new Error('원본과 칸 수가 달라요. 새로고침 후 다시 해 주세요');
+        var out = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
+        var bytes = new TextEncoder().encode(out), bin = ''; for(var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        return gh(API + '/contents/' + FILE, {method:'PUT', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({message:'화면에서 글자 수정', content: btoa(bin), sha: f.sha, branch:'main'})});
+      }).then(function(){ dirty = false; msg('저장했어요. 1분쯤 뒤 모두에게 반영돼요'); },
+        function(e){ msg(e.status === 401 || e.status === 403 || e.status === 404 ? '저장 권한이 없어요' : (e.status === 409 ? '그사이 다른 수정이 있었어요. 새로고침 후 다시' : '저장 실패: ' + e.message)); });
+    }
+  }
+
+  getKey() ? check() : loginView();
 })();
 </script>
 </body>
