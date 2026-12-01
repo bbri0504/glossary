@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="ko">
-<head>
+<html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>화면·개발 용어 사전</title>
 <meta name="description" content="대시보드와 웹 화면을 만들 때 쓰는 화면 부품 이름과 개발·데이터 용어를 쉬운 말과 직접 눌러 보는 예시로 모았어요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <style>
 /* 톤: 검정 바탕 + 보라 네온 (항상 어두운 화면) */
 :root{
@@ -215,7 +214,7 @@ body.editing{padding-bottom:80px}
 
 <header class="hero"><div class="in">
   <h1>화면·개발 용어 사전</h1>
-  <p>드롭다운, 카드, 위젯 같은 화면 부품 이름과 API, 웹훅, 호스팅 같은 개발·데이터 용어를 모았어요. 부품마다 직접 눌러 볼 수 있고, 어디에 쓰는지와 만들어 달라고 할 때 어떻게 말하면 되는지 같이 적었어요.</p>
+  <p>드롭다운, 카드, 위젯 같은 화면 부품 이름과 API, 웹훅, 호스팅 같은 개발·데이터 용어를 모았어요. <br>부품마다 직접 눌러 볼 수 있고, 어디에 쓰는지와 만들어 달라고 할 때 어떻게 말하면 되는지 같이 적었어요.</p>
 </div></header>
 
 <main class="in wrap">
@@ -231,7 +230,7 @@ body.editing{padding-bottom:80px}
     <a href="#layout">레이아웃</a><a href="#pick">고르기</a><a href="#hold">담기</a><a href="#show">보여주기</a><a href="#tell">알려주기</a><a href="#move">움직임</a>
   </nav>
   <p class="hint">용어 이름을 누르면 복사돼요. 요청할 때 그대로 붙여 넣으면 돼요.</p>
-  <div class="noresult" id="noresult" hidden>찾는 용어가 없어요. 다른 말로 찾아보세요.</div>
+  <div class="noresult" id="noresult" hidden="">찾는 용어가 없어요. 다른 말로 찾아보세요.</div>
 
   <section class="grp" id="layout">
     <h2>레이아웃</h2>
@@ -251,7 +250,7 @@ body.editing{padding-bottom:80px}
 
       <article class="t"><h3>모서리 둥글기 <small>radius</small></h3>
         <div class="d"><div class="kpi" style="border-radius:0;min-width:0">0</div><div class="kpi" style="border-radius:8px;min-width:0">8</div><div class="kpi" style="border-radius:16px;min-width:0">16</div><div class="kpi" style="border-radius:999px;min-width:0">알약</div></div>
-        <p class="mean">상자 모서리를 얼마나 둥글게 깎을지. 끝까지 둥글면 '알약(pill)' 모양이에요.</p>
+        <p class="mean">상자 모서리를 얼마나 둥글게 깎을지. <br>끝까지 둥글면 '알약(pill)' 모양이에요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>카드</span><span>버튼</span><span>배지</span></div>
         <div class="say">"버튼 모서리를 좀 더 둥글게"</div></article>
 
@@ -269,7 +268,7 @@ body.editing{padding-bottom:80px}
 
       <article class="t"><h3>위로 겹치기 순서 <small>z-index</small></h3>
         <div class="d"><div style="position:relative;width:120px;height:60px"><div class="kpi" style="position:absolute;left:0;top:0;min-width:0;width:80px;height:44px;z-index:1;font-size:12px">뒤 (1)</div><div class="kpi" style="position:absolute;left:36px;top:14px;min-width:0;width:80px;height:44px;z-index:2;box-shadow:0 4px 10px rgba(3,27,136,.2);font-size:12px">앞 (2)</div></div></div>
-        <p class="mean">상자가 겹칠 때 누가 위에 올라올지 정하는 숫자. 메뉴가 다른 카드 뒤로 숨으면 이게 문제예요.</p>
+        <p class="mean">상자가 겹칠 때 누가 위에 올라올지 정하는 숫자. <br>메뉴가 다른 카드 뒤로 숨으면 이게 문제예요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>드롭다운 목록</span><span>모달</span></div>
         <div class="say">"드롭다운이 카드 뒤로 숨어, 맨 위로 올려줘"</div></article>
     </div>
@@ -293,7 +292,7 @@ body.editing{padding-bottom:80px}
 
       <article class="t"><h3>세그먼트 버튼 <small>segmented control</small></h3>
         <div class="d"><div class="seg" id="seg1"><button type="button" aria-pressed="true">일별</button><button type="button" aria-pressed="false">주별</button><button type="button" aria-pressed="false">월별</button></div></div>
-        <p class="mean">붙어 있는 버튼 2~4개 중 <b>하나</b>를 고르는 것. 선택지가 적고 늘 보여야 할 때 드롭다운 대신 써요.</p>
+        <p class="mean">붙어 있는 버튼 2~4개 중 <b>하나</b>를 고르는 것. <br>선택지가 적고 늘 보여야 할 때 드롭 다운 대신 써요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>일별·주별·월별</span><span>전체·진행중·완료</span></div>
         <div class="say">"일별/주별/월별은 세그먼트 버튼으로 바꿔줘"</div></article>
 
@@ -311,12 +310,12 @@ body.editing{padding-bottom:80px}
 
       <article class="t"><h3>토글 스위치 <small>toggle · switch</small></h3>
         <div class="d"><button class="sw" type="button" role="switch" aria-checked="true" id="sw1" aria-label="취소 포함"></button><span style="font-size:13px" id="sw1t">취소 주문 포함: 켬</span></div>
-        <p class="mean">켜기/끄기 두 가지만 있는 스위치. 옵션을 넣고 빼는 데 써요.</p>
+        <p class="mean">켜기/끄기 두 가지만 있는 스위치. <br>옵션을 넣고 빼는 데 써요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>포함·제외 옵션</span><span>알림 켜기</span></div>
         <div class="say">"취소 주문 포함 여부는 토글로 켜고 끌 수 있게"</div></article>
 
       <article class="t"><h3>체크박스 <small>checkbox</small></h3>
-        <div class="d"><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> 할인 상품만</label></div>
+        <div class="d"><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked=""> 할인 상품만</label></div>
         <p class="mean">네모 칸을 눌러 체크. 여러 개를 따로따로 켜고 끌 때 써요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>표에서 여러 줄 고르기</span><span>할 일 목록</span></div>
         <div class="say">"표 맨 앞에 체크박스 넣어서 여러 줄 고르게"</div></article>
@@ -329,7 +328,7 @@ body.editing{padding-bottom:80px}
 
       <article class="t"><h3>검색창 <small>search input</small></h3>
         <div class="d"><input class="inp" type="search" placeholder="상품명·상품번호 검색" aria-label="검색" style="width:100%"></div>
-        <p class="mean">글자를 쳐서 찾는 칸. 안에 흐리게 적힌 안내 글은 '플레이스홀더'라고 해요.</p>
+        <p class="mean">글자를 쳐서 찾는 칸. <br>안에 흐리게 적힌 안내 글은 '플레이스홀더'라고 해요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>긴 표 위</span></div>
         <div class="say">"표 위에 상품명 검색창 하나 달아줘"</div></article>
     </div>
@@ -341,7 +340,7 @@ body.editing{padding-bottom:80px}
     <div class="grid">
       <article class="t"><h3>카드 <small>card</small></h3>
         <div class="d"><div class="cardx"><b>카탈로그 광고</b>광고비 120만 원 · ROAS 410%</div></div>
-        <p class="mean">테두리·그림자가 있는 <b>네모 상자 하나</b>. 관련 내용을 한 덩어리로 묶어요.</p>
+        <p class="mean">테두리·그림자가 있는 <b>네모 상자 하나</b>. <br>관련 내용을 한 덩어리로 묶어요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>매체별·상품별 요약</span></div>
         <div class="say">"매체별로 카드 하나씩 나눠서 보여줘"</div></article>
 
@@ -359,7 +358,7 @@ body.editing{padding-bottom:80px}
 
       <article class="t"><h3>아코디언 <small>accordion · 접기/펼치기</small></h3>
         <div class="d"><details><summary>계산 기준 보기</summary><div style="color:var(--sub);padding-top:4px">ROAS = 광고 매출 ÷ 광고비. 취소 주문은 빼요.</div></details></div>
-        <p class="mean">제목만 보이다가 누르면 아래로 펼쳐지는 칸. 자주 안 보는 설명을 숨겨 둘 때 써요.</p>
+        <p class="mean">제목만 보이다가 누르면 아래로 펼쳐지는 칸. <br>자주 안 보는 설명을 숨겨 둘 때 써요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>지표 설명</span><span>자주 묻는 질문</span></div>
         <div class="say">"지표 설명은 아코디언으로 접어 둬"</div></article>
 
@@ -538,7 +537,7 @@ body.editing{padding-bottom:80px}
         <div class="say">"외부 CRM 툴 대신 내재화해서 자동 발송 만들자"</div></article>
 
       <article class="t"><h3>엑스칼리드로우 <small>Excalidraw</small></h3>
-        <div class="d"><svg viewBox="0 0 260 70" width="100%" style="max-width:260px" class="sketch" aria-label="손그림 흐름도"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--ink)"><path d="M6 14 Q40 11 76 15 Q78 36 75 56 Q40 59 7 55 Q4 35 6 14Z"/><path d="M182 13 Q218 10 253 14 Q255 35 252 57 Q217 60 183 56 Q180 35 182 13Z"/><path d="M84 36 Q130 31 172 36" /><path d="M164 30 L173 36 L163 42"/></g><text x="41" y="40" text-anchor="middle" font-size="13" fill="currentColor" style="color:var(--ink)">화면</text><text x="217" y="40" text-anchor="middle" font-size="13" fill="currentColor" style="color:var(--ink)">DB</text></svg></div>
+        <div class="d"><svg viewBox="0 0 260 70" width="100%" style="max-width:260px" class="sketch" aria-label="손그림 흐름도"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--ink)"><path d="M6 14 Q40 11 76 15 Q78 36 75 56 Q40 59 7 55 Q4 35 6 14Z"></path><path d="M182 13 Q218 10 253 14 Q255 35 252 57 Q217 60 183 56 Q180 35 182 13Z"></path><path d="M84 36 Q130 31 172 36"></path><path d="M164 30 L173 36 L163 42"></path></g><text x="41" y="40" text-anchor="middle" font-size="13" fill="currentColor" style="color:var(--ink)">화면</text><text x="217" y="40" text-anchor="middle" font-size="13" fill="currentColor" style="color:var(--ink)">DB</text></svg></div>
         <p class="mean">손으로 그린 느낌의 <b>무료 그림판</b>(excalidraw.com). 네모·화살표만으로 흐름도나 화면 밑그림을 빠르게 그리고, 링크로 같이 그릴 수 있어요. 비슷한 도구로 피그잼·미로가 있어요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>회의 중 구조 그리기</span><span>화면 초안</span></div>
         <div class="say">"데이터 흐름 엑스칼리드로우로 대충 그려서 공유해줘"</div></article>
@@ -719,7 +718,7 @@ body.editing{padding-bottom:80px}
 })();
 </script>
 
-<div class="adm" id="adm" hidden></div>
+<div class="adm" id="adm" hidden=""></div>
 <script>
 /* 관리자 편집: 주소 끝이 #edit 일 때만 켜진다.
    저장 권한은 깃허브가 판정한다(이 저장소에 쓰기 권한이 있는 열쇠만 저장 성공). 열쇠는 이 브라우저에만 보관. */
@@ -799,5 +798,6 @@ body.editing{padding-bottom:80px}
   getKey() ? check() : loginView();
 })();
 </script>
-</body>
-</html>
+
+
+</body></html>
