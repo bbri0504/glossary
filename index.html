@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>화면·개발 용어 사전</title>
+<meta name="description" content="대시보드와 웹 화면을 만들 때 쓰는 화면 부품 이름과 개발·데이터 용어를 쉬운 말과 직접 눌러 보는 예시로 모았어요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 톤: 검정 바탕 + 보라 네온 (항상 어두운 화면) */
+:root{
+  --bg:#0E0D13; --card:#16141D; --ink:#D9D5E4; --sub:#8E899F; --line:#2A2636;
+  --navy:#9A7BD6; --pick:#AE95DC; --soft:#1C1926; --pink:#C77DB5; --red:#D9707F;
+  --og:#2A2116; --orange:#D9A066; --ok:#6FC29A; --okbg:#15251E;
+  --on:#140F1E;
+  --neon:none;
+  --glow:0 0 0 1px rgba(154,123,214,.55);
+  --grad:radial-gradient(60% 120% at 15% 0%,rgba(120,80,200,.22) 0%,transparent 60%),radial-gradient(50% 120% at 95% 10%,rgba(190,100,170,.10) 0%,transparent 60%),#0E0D13;
+  --f-body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.hero{padding:40px 0 34px;background:var(--grad);color:#fff}
+.in{max-width:1120px;margin:0 auto;padding:0 16px}
+.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:0;font-weight:900}
+.hero p{margin:10px 0 0;max-width:700px;opacity:.95}
+.wrap{padding-block:22px 64px;display:flex;flex-direction:column;gap:30px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:13px;font-weight:700;color:var(--navy);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.toc a.new{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toc a:focus-visible,.toc a:hover{border-color:var(--pick);outline:none}
+.grp h2{font-size:21px;margin:0 0 4px;scroll-margin-top:12px}
+.grp > p{margin:0 0 12px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:box-shadow .15s}
+.t:hover{box-shadow:0 6px 18px rgba(3,27,136,.08)}
+.t h3{margin:0;font-size:16px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.t h3 small{font-family:var(--f-mono);font-size:11px;color:var(--sub);font-weight:500}
+.d{background:var(--soft);border-radius:10px;padding:12px;min-height:84px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;position:relative}
+.mean{margin:0}
+.used{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.used b{color:var(--navy);font-weight:700}
+.used span{background:var(--soft);border-radius:5px;padding:1px 6px}
+.say{font-size:12.5px;border-left:3px solid var(--pick);padding:2px 0 2px 8px}
+.say:before{content:"이렇게 말하면 돼요  ";color:var(--pick);font-weight:700}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+.sel{position:relative}
+.sel > button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 30px 6px 10px;font-size:13px;color:var(--ink);min-width:140px;text-align:left}
+.sel > button:after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.menu{position:absolute;left:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 20px rgba(3,27,136,.15);padding:4px;min-width:160px;z-index:5;font-size:13px}
+.menu div,.menu label{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:6px;cursor:pointer}
+.menu div:hover,.menu label:hover{background:var(--soft)}
+.seg{display:inline-flex;gap:2px;background:var(--card);border-radius:9px;padding:2px;font-size:12.5px;font-weight:700}
+.seg button{border:0;background:transparent;color:var(--sub);padding:4px 10px;border-radius:7px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);width:100%}
+.tabs button{border:0;background:none;padding:6px 10px;font-size:13px;font-weight:700;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pick)}
+.tabp{width:100%;font-size:12.5px;color:var(--sub);padding-top:6px}
+.sw{width:40px;height:22px;border-radius:11px;background:var(--line);border:0;position:relative;transition:background .2s;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw[aria-checked="true"]{background:var(--navy)}
+.sw[aria-checked="true"]:after{left:21px}
+.chipf{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--sub)}
+.chipf[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.inp{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;color:var(--ink)}
+.kpi{background:var(--card);border-radius:10px;padding:10px 12px;min-width:120px}
+.kpi em{font-style:normal;font-size:11.5px;color:var(--sub);display:block}
+.kpi b{font-size:20px;font-family:var(--f-mono);font-weight:500}
+.kpi i{font-style:normal;font-size:11.5px;color:var(--ok);display:block}
+.cardx{background:var(--card);border-radius:10px;padding:10px 12px;box-shadow:0 2px 8px rgba(3,27,136,.08);font-size:12.5px;width:100%}
+.cardx b{display:block;font-size:13px;margin-bottom:2px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;line-height:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:8px;overflow:hidden}
+.tbl th,.tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{color:var(--sub);font-weight:700}
+.tbl th[data-k]{cursor:pointer}
+.tbl td.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tip{position:relative;border-bottom:1px dashed var(--sub);cursor:help;font-size:13px}
+.tip span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11.5px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.tip:hover span,.tip:focus span{opacity:1}
+.btnp{border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--navy);color:#fff}
+.btng{border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--card);color:var(--navy);box-shadow:inset 0 0 0 1.5px #AAB6FB}
+.modalbg{position:absolute;inset:0;background:rgba(3,27,136,.25);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.modal{background:var(--card);border-radius:10px;padding:10px 12px;font-size:12.5px;box-shadow:0 10px 24px rgba(3,27,136,.25);max-width:85%}
+.toast{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.skel{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line) 25%,var(--card) 50%,var(--line) 75%);background-size:200% 100%;width:100%}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pick);flex:none}
+details{background:var(--card);border-radius:8px;padding:6px 10px;font-size:13px;width:100%}
+details summary{cursor:pointer;font-weight:700}
+.stk{height:84px;overflow:auto;width:100%;background:var(--card);border-radius:8px;font-size:12px}
+.stk div{padding:4px 8px;border-bottom:1px solid var(--line)}
+.stk .h{position:sticky;top:0;background:var(--navy);color:#fff;font-weight:700}
+.drag{display:flex;flex-direction:column;gap:4px;width:100%}
+.drag div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12.5px;cursor:grab}
+.drag div.over{box-shadow:0 -3px 0 var(--pick)}
+.hov{background:var(--card);border-radius:8px;padding:8px 12px;font-size:13px;transition:transform .15s, box-shadow .15s}
+.hov:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(3,27,136,.18)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:60px}
+.bars i{display:block;width:16px;border-radius:3px 3px 0 0;background:var(--pick);transform-origin:bottom}
+.bars i.hi{background:var(--navy)}
+/* 개발·데이터 그림 */
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12.5px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-weight:700;white-space:nowrap}
+.node.hl{background:var(--navy);color:#fff;border-color:var(--navy)}
+.arr{color:var(--pick);font-weight:900}
+.code{font-family:var(--f-mono);font-size:12px;background:var(--card);border-radius:8px;padding:6px 10px;width:100%;white-space:pre;overflow:auto;color:var(--ink);min-height:20px}
+.code.empty{color:var(--sub);font-family:var(--f-body)}
+.ev{background:var(--card);border-radius:10px;padding:8px 12px;width:100%;font-size:12.5px}
+.ev b{display:block;font-size:13px}
+.ev ul{margin:4px 0 0;padding-left:16px;color:var(--sub)}
+.meter{width:100%;background:var(--card);border-radius:999px;height:14px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pick),var(--pink));border-radius:999px}
+.bubble{background:var(--card);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:12.5px;box-shadow:0 2px 8px rgba(3,27,136,.08);max-width:100%}
+.ping{font-size:12.5px;background:var(--okbg);color:var(--ok);border-radius:8px;padding:4px 10px;font-weight:700}
+footer{font-size:12.5px;color:var(--sub);text-align:center}
+.find{position:relative}
+.find input{width:100%;font:inherit;font-size:15px;padding:12px 44px 12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.find input:focus{border-color:var(--pick);outline:none;box-shadow:0 0 0 4px rgba(96,150,253,.18)}
+.find kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:0 6px;background:var(--soft)}
+.hint{margin:-14px 0 0;font-size:12.5px;color:var(--sub)}
+.noresult{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--sub)}
+.t h3 .nm{border:0;background:none;padding:0 2px;font:inherit;font-weight:700;color:var(--ink);border-bottom:1.5px dashed var(--pick);cursor:copy}
+.t h3 .nm.ok:after{content:" 복사됨";font-size:11px;color:var(--ok);font-weight:700}
+.t.hit{box-shadow:0 0 0 2px var(--pick)}
+.sketch{font-family:"Comic Sans MS","Segoe Print",var(--f-body)}
+@media (prefers-reduced-motion:no-preference){
+  .skel{animation:sh 1.2s linear infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+  .spin{animation:rt .8s linear infinite}
+  @keyframes rt{to{transform:rotate(360deg)}}
+  .bars i{animation:gb 1.6s ease-out both}
+  @keyframes gb{from{transform:scaleY(0)}}
+  .pop{animation:pp .35s ease-out}
+  @keyframes pp{from{transform:translateY(6px);opacity:0}}
+}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+/* 네온 다듬기 */
+.hero{border-bottom:1px solid rgba(154,123,214,.2)}
+.hero h1{color:#E6DFF5;text-shadow:none}
+.hero p{color:#B4AEC6;opacity:1}
+.grp h2{color:var(--pick);text-shadow:var(--neon)}
+.t{border-color:var(--line)}
+.t:hover{border-color:rgba(181,123,255,.6);box-shadow:var(--glow)}
+.t.hit{box-shadow:var(--glow)}
+.d{border:1px solid #1F1B2E}
+.toc a{color:var(--pick)}
+.toc a:hover,.toc a:focus-visible{box-shadow:var(--glow)}
+.toc a.new,.seg button[aria-pressed="true"],.chipf[aria-pressed="true"],.btnp,.stk .h,.node.hl{color:var(--on);box-shadow:none}
+.btng{color:var(--pick);box-shadow:inset 0 0 0 1.5px rgba(154,123,214,.5)}
+.btng:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.sw[aria-checked="true"]{box-shadow:none}
+.find input:focus{box-shadow:0 0 0 1px var(--navy)}
+.hov:hover{transform:none}
+.kpi,.cardx{box-shadow:none}
+.say:before{color:var(--pick)}
+.say{border-left-color:var(--navy)}
+.used b,.arr{color:var(--pick)}
+.t h3 .nm{border-bottom-color:var(--navy)}
+.bars i{background:#4E4170}
+.bars i.hi{background:var(--navy)}
+.meter i{background:linear-gradient(90deg,#6E5AA8,var(--navy))}
+.spin{border-top-color:var(--navy)}
+.modalbg{background:rgba(0,0,0,.55)}
+.modal,.menu{border:1px solid rgba(154,123,214,.3);box-shadow:var(--glow)}
+.cardx,.bubble{box-shadow:0 0 0 1px var(--line)}
+.hov:hover{box-shadow:var(--glow)}
+.toast{background:var(--navy);color:var(--on)}
+.tip span{background:var(--navy);color:var(--on)}
+::selection{background:rgba(154,123,214,.35)}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <h1>화면·개발 용어 사전</h1>
+  <p>드롭다운, 카드, 위젯 같은 화면 부품 이름과 API, 웹훅, 호스팅 같은 개발·데이터 용어를 모았어요. 부품마다 직접 눌러 볼 수 있고, 어디에 쓰는지와 만들어 달라고 할 때 어떻게 말하면 되는지 같이 적었어요.</p>
+</div></header>
+
+<main class="in wrap">
+  <div class="find">
+    <input id="q" type="search" placeholder="용어 찾기 · 한글이나 영어로 (예: 드롭다운, webhook)" aria-label="용어 찾기" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <nav class="toc" aria-label="묶음 목록">
+    <a href="#layout">레이아웃</a><a href="#pick">고르기</a><a href="#hold">담기</a><a href="#show">보여주기</a><a href="#tell">알려주기</a><a href="#move">움직임</a><a href="#dev" class="new">개발·데이터</a>
+  </nav>
+  <p class="hint">용어 이름을 누르면 복사돼요. 요청할 때 그대로 붙여 넣으면 돼요.</p>
+  <div class="noresult" id="noresult" hidden>찾는 용어가 없어요. 다른 말로 찾아보세요.</div>
+
+  <section class="grp" id="layout">
+    <h2>레이아웃</h2>
+    <p>화면 칸을 나누고 사이를 띄우는 말이에요. 부품보다 먼저 정하는 뼈대예요.</p>
+    <div class="grid">
+      <article class="t"><h3>그리드 <small>grid · column</small></h3>
+        <div class="d"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%"><div class="kpi" style="min-width:0;height:28px"></div><div class="kpi" style="min-width:0;height:28px"></div><div class="kpi" style="min-width:0;height:28px"></div><div class="kpi" style="min-width:0;height:28px"></div><div class="kpi" style="min-width:0;height:28px;grid-column:span 3"></div><div class="kpi" style="min-width:0;height:28px"></div></div></div>
+        <p class="mean">화면을 보이지 않는 <b>칸(열)</b>으로 나눠 놓고, 카드를 그 칸에 맞춰 놓는 방식. "4칸 그리드", "3칸 차지"처럼 말해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>핵심 지표 줄</span><span>차트 배치</span></div>
+        <div class="say">"지표는 4칸 그리드, 아래 차트는 3칸+1칸으로"</div></article>
+
+      <article class="t"><h3>여백 <small>padding · margin · gap</small></h3>
+        <div class="d" style="gap:12px"><div style="background:var(--card);border:2px dashed var(--pick);padding:12px;border-radius:8px;font-size:12px">안쪽 여백<br>padding</div><div style="display:flex;gap:14px"><div class="kpi" style="min-width:0;padding:8px">A</div><div class="kpi" style="min-width:0;padding:8px">B</div></div></div>
+        <p class="mean"><b>padding</b> = 상자 안쪽 여백, <b>margin</b> = 상자 바깥 여백, <b>gap</b> = 나란한 상자 사이 간격. 보통 "여백 좀 넓혀줘"면 통해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>모든 화면</span></div>
+        <div class="say">"카드 사이 간격(gap)을 조금 줄여줘"</div></article>
+
+      <article class="t"><h3>모서리 둥글기 <small>radius</small></h3>
+        <div class="d"><div class="kpi" style="border-radius:0;min-width:0">0</div><div class="kpi" style="border-radius:8px;min-width:0">8</div><div class="kpi" style="border-radius:16px;min-width:0">16</div><div class="kpi" style="border-radius:999px;min-width:0">알약</div></div>
+        <p class="mean">상자 모서리를 얼마나 둥글게 깎을지. 끝까지 둥글면 '알약(pill)' 모양이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>카드</span><span>버튼</span><span>배지</span></div>
+        <div class="say">"버튼 모서리를 좀 더 둥글게"</div></article>
+
+      <article class="t"><h3>정렬 <small>align · center</small></h3>
+        <div class="d"><div style="width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">1</div><span style="font-size:12.5px;color:var(--sub)">숫자가 동그라미 정가운데</span></div>
+        <p class="mean">글자나 상자를 왼쪽·가운데·오른쪽, 위·아래로 맞추는 것. 표 숫자는 보통 오른쪽 정렬, 배지 속 숫자는 가운데 정렬.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>숫자 배지</span><span>표 숫자 칸</span></div>
+        <div class="say">"표 숫자는 오른쪽 정렬, 배지 숫자는 정가운데"</div></article>
+
+      <article class="t"><h3>고정 <small>fixed · sticky</small></h3>
+        <div class="d" style="font-size:12.5px;flex-direction:column;align-items:flex-start;gap:4px"><span><b>sticky</b> 스크롤하다가 위에 닿으면 붙어 있음 (표 머리글)</span><span><b>fixed</b> 처음부터 화면 한 자리에 고정 (오른쪽 아래 버튼)</span></div>
+        <p class="mean">스크롤해도 움직이지 않게 붙여 두는 것. 표 머리글은 sticky, 떠 있는 버튼은 fixed.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>표 머리글</span><span>필터 줄</span></div>
+        <div class="say">"필터 줄은 스크롤해도 위에 붙어 있게(sticky)"</div></article>
+
+      <article class="t"><h3>위로 겹치기 순서 <small>z-index</small></h3>
+        <div class="d"><div style="position:relative;width:120px;height:60px"><div class="kpi" style="position:absolute;left:0;top:0;min-width:0;width:80px;height:44px;z-index:1;font-size:12px">뒤 (1)</div><div class="kpi" style="position:absolute;left:36px;top:14px;min-width:0;width:80px;height:44px;z-index:2;box-shadow:0 4px 10px rgba(3,27,136,.2);font-size:12px">앞 (2)</div></div></div>
+        <p class="mean">상자가 겹칠 때 누가 위에 올라올지 정하는 숫자. 메뉴가 다른 카드 뒤로 숨으면 이게 문제예요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>드롭다운 목록</span><span>모달</span></div>
+        <div class="say">"드롭다운이 카드 뒤로 숨어, 맨 위로 올려줘"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="pick">
+    <h2>고르기</h2>
+    <p>보고 싶은 조건을 고르는 부품이에요. 필터를 만들 때 주로 써요.</p>
+    <div class="grid">
+      <article class="t"><h3>드롭다운 <small>dropdown · select</small></h3>
+        <div class="d"><div class="sel" id="dd1"><button type="button" aria-haspopup="listbox" aria-expanded="false">기간: 최근 7일</button></div></div>
+        <p class="mean">눌렀을 때 아래로 목록이 펼쳐져서 <b>하나</b>를 고르는 칸.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>기간 고르기</span><span>정렬 기준</span></div>
+        <div class="say">"기간은 드롭다운으로 골라지게 해줘"</div></article>
+
+      <article class="t"><h3>멀티셀렉트 드롭다운 <small>multi-select</small></h3>
+        <div class="d"><div class="sel" id="dd2"><button type="button" aria-haspopup="listbox" aria-expanded="false">매체: 전체</button></div></div>
+        <p class="mean">드롭다운인데 체크박스가 있어서 <b>여러 개</b>를 같이 고를 수 있는 칸.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매체·브랜드·카테고리 필터</span></div>
+        <div class="say">"매체 필터는 여러 개 고를 수 있게 멀티셀렉트로"</div></article>
+
+      <article class="t"><h3>세그먼트 버튼 <small>segmented control</small></h3>
+        <div class="d"><div class="seg" id="seg1"><button type="button" aria-pressed="true">일별</button><button type="button" aria-pressed="false">주별</button><button type="button" aria-pressed="false">월별</button></div></div>
+        <p class="mean">붙어 있는 버튼 2~4개 중 <b>하나</b>를 고르는 것. 선택지가 적고 늘 보여야 할 때 드롭다운 대신 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>일별·주별·월별</span><span>전체·진행중·완료</span></div>
+        <div class="say">"일별/주별/월별은 세그먼트 버튼으로 바꿔줘"</div></article>
+
+      <article class="t"><h3>탭 <small>tabs</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch"><div class="tabs" id="tab1" role="tablist"><button type="button" role="tab" aria-selected="true">요약</button><button type="button" role="tab" aria-selected="false">상품별</button><button type="button" role="tab" aria-selected="false">작업 기록</button></div><div class="tabp" id="tab1p">요약 화면이 보여요</div></div>
+        <p class="mean">한 화면 안에서 <b>내용 덩어리를 바꿔 끼우는</b> 머리표. 세그먼트 버튼은 같은 내용의 보기 방식, 탭은 아예 다른 내용을 바꿀 때 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>요약·상세 화면 나누기</span></div>
+        <div class="say">"상품별 표는 별도 탭으로 빼줘"</div></article>
+
+      <article class="t"><h3>필터 칩 <small>filter chip</small></h3>
+        <div class="d" id="chip1"><button class="chipf" type="button" aria-pressed="true">메타</button><button class="chipf" type="button" aria-pressed="false">구글</button><button class="chipf" type="button" aria-pressed="true">네이버</button></div>
+        <p class="mean">동그란 알약 모양 버튼. 눌러서 켜고 끄며 <b>여러 조건을 빠르게</b> 거를 때 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매체 켜고 끄기</span><span>상태 거르기</span></div>
+        <div class="say">"매체는 칩으로 켜고 끄게 해줘"</div></article>
+
+      <article class="t"><h3>토글 스위치 <small>toggle · switch</small></h3>
+        <div class="d"><button class="sw" type="button" role="switch" aria-checked="true" id="sw1" aria-label="취소 포함"></button><span style="font-size:13px" id="sw1t">취소 주문 포함: 켬</span></div>
+        <p class="mean">켜기/끄기 두 가지만 있는 스위치. 옵션을 넣고 빼는 데 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>포함·제외 옵션</span><span>알림 켜기</span></div>
+        <div class="say">"취소 주문 포함 여부는 토글로 켜고 끌 수 있게"</div></article>
+
+      <article class="t"><h3>체크박스 <small>checkbox</small></h3>
+        <div class="d"><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> 할인 상품만</label></div>
+        <p class="mean">네모 칸을 눌러 체크. 여러 개를 따로따로 켜고 끌 때 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>표에서 여러 줄 고르기</span><span>할 일 목록</span></div>
+        <div class="say">"표 맨 앞에 체크박스 넣어서 여러 줄 고르게"</div></article>
+
+      <article class="t"><h3>날짜 선택 <small>date picker</small></h3>
+        <div class="d"><input class="inp" type="date" value="2026-11-01" aria-label="시작일"><span>~</span><input class="inp" type="date" value="2026-11-30" aria-label="종료일"></div>
+        <p class="mean">눌러서 달력으로 날짜를 고르는 칸. 시작~끝 두 개면 '기간 선택'이라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>거의 모든 대시보드</span></div>
+        <div class="say">"기간은 시작일~종료일 날짜 선택으로"</div></article>
+
+      <article class="t"><h3>검색창 <small>search input</small></h3>
+        <div class="d"><input class="inp" type="search" placeholder="상품명·상품번호 검색" aria-label="검색" style="width:100%"></div>
+        <p class="mean">글자를 쳐서 찾는 칸. 안에 흐리게 적힌 안내 글은 '플레이스홀더'라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>긴 표 위</span></div>
+        <div class="say">"표 위에 상품명 검색창 하나 달아줘"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="hold">
+    <h2>담기</h2>
+    <p>화면을 나누고 내용을 묶는 그릇이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>카드 <small>card</small></h3>
+        <div class="d"><div class="cardx"><b>카탈로그 광고</b>광고비 120만 원 · ROAS 410%</div></div>
+        <p class="mean">테두리·그림자가 있는 <b>네모 상자 하나</b>. 관련 내용을 한 덩어리로 묶어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매체별·상품별 요약</span></div>
+        <div class="say">"매체별로 카드 하나씩 나눠서 보여줘"</div></article>
+
+      <article class="t"><h3>KPI 카드 <small>stat card · scorecard</small></h3>
+        <div class="d"><div class="kpi"><em>거래액</em><b id="kpiN">0</b><i>▲ 4.2% 전주 대비</i></div><div class="kpi"><em>주문 수</em><b>1,284</b><i style="color:var(--red)">▼ 1.1%</i></div></div>
+        <p class="mean">큰 숫자 하나 + 이름 + 변화(전주 대비 등)를 담은 카드. 화면 맨 위 '핵심 지표 줄'에 많이 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>대시보드 맨 위</span></div>
+        <div class="say">"맨 위에 KPI 카드 4개로 거래액·주문·광고비·ROAS"</div></article>
+
+      <article class="t"><h3>위젯 <small>widget</small></h3>
+        <div class="d"><div class="cardx" style="display:flex;gap:10px;align-items:center"><div class="bars" style="height:34px"><i style="height:40%"></i><i style="height:70%"></i><i class="hi" style="height:100%"></i></div><div><b>일별 방문자</b>오늘 4,812명</div></div></div>
+        <p class="mean">대시보드 안의 <b>작은 기능 한 조각</b>(차트 하나, 표 하나, 지표 묶음 하나). 카드가 '그릇'이면 위젯은 '그 안에 든 기능 단위'예요. 바탕화면에 떠 있는 작은 프로그램도 위젯이라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>대시보드 차트·표 칸</span><span>바탕화면</span></div>
+        <div class="say">"이 차트 위젯은 오른쪽으로 옮겨줘"</div></article>
+
+      <article class="t"><h3>아코디언 <small>accordion · 접기/펼치기</small></h3>
+        <div class="d"><details><summary>계산 기준 보기</summary><div style="color:var(--sub);padding-top:4px">ROAS = 광고 매출 ÷ 광고비. 취소 주문은 빼요.</div></details></div>
+        <p class="mean">제목만 보이다가 누르면 아래로 펼쳐지는 칸. 자주 안 보는 설명을 숨겨 둘 때 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>지표 설명</span><span>자주 묻는 질문</span></div>
+        <div class="say">"지표 설명은 아코디언으로 접어 둬"</div></article>
+
+      <article class="t"><h3>고정 머리글 <small>sticky header</small></h3>
+        <div class="d" style="padding:8px"><div class="stk" tabindex="0" aria-label="스크롤해 보세요"><div class="h">상품명 · 광고비 · 매출</div><div>상품 A · 12만 · 48만</div><div>상품 B · 9만 · 30만</div><div>상품 C · 7만 · 21만</div><div>상품 D · 5만 · 19만</div><div>상품 E · 4만 · 11만</div><div>상품 F · 3만 · 9만</div></div></div>
+        <p class="mean">아래로 스크롤해도 <b>제목 줄이 위에 붙어 있는</b> 것. 긴 표에서 지금 무슨 칸인지 안 잃어버려요. 위 상자를 스크롤해 보세요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>긴 표</span></div>
+        <div class="say">"표 머리글은 스크롤해도 고정되게"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="show">
+    <h2>보여주기</h2>
+    <p>숫자와 상태를 읽기 쉽게 보여 주는 부품이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>표 <small>table · data grid</small></h3>
+        <div class="d" style="padding:8px"><table class="tbl" id="tbl1"><thead><tr><th>매체</th><th data-k="1">광고비 ↕</th><th data-k="2">ROAS ↕</th></tr></thead><tbody><tr><td>메타</td><td class="n">120</td><td class="n">410%</td></tr><tr><td>구글</td><td class="n">95</td><td class="n">280%</td></tr><tr><td>네이버</td><td class="n">60</td><td class="n">520%</td></tr></tbody></table></div>
+        <p class="mean">줄과 칸으로 된 숫자 목록. 머리글을 눌러 순서를 바꾸는 걸 <b>정렬</b>이라고 해요(위 머리글을 눌러 보세요).</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>상품·매체별 성과</span></div>
+        <div class="say">"ROAS 높은 순으로 정렬되게, 숫자는 오른쪽 정렬"</div></article>
+
+      <article class="t"><h3>차트 <small>chart · graph</small></h3>
+        <div class="d"><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:80%"></i><i class="hi" style="height:100%"></i><i style="height:70%"></i></div></div>
+        <p class="mean">숫자를 막대·선·원 그림으로 보여 주는 것. 막대 그래프, 선 그래프, 도넛 차트처럼 모양으로 불러요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>일별 추이</span><span>비중</span></div>
+        <div class="say">"일별 추이는 선 그래프, 매체 비중은 도넛 차트로"</div></article>
+
+      <article class="t"><h3>배지 <small>badge · tag</small></h3>
+        <div class="d"><span class="badge" style="background:var(--og);color:var(--orange)">급함</span><span class="badge" style="background:var(--red);color:#fff">D+1</span><span class="badge" style="background:var(--okbg);color:var(--ok)">진행중</span><span class="badge" style="background:var(--soft);color:var(--pick);border:1px solid var(--line)">신규</span></div>
+        <p class="mean">글자 옆에 붙는 작은 표시. 상태(진행중·중단)나 주의(급함·지남)를 한눈에 보이게 해요. 둥근 알약 모양이면 '필(pill)'이라고도 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>상태 칸</span><span>마감 표시</span></div>
+        <div class="say">"상태 칸은 색 배지로, 중단은 빨강"</div></article>
+
+      <article class="t"><h3>툴팁 <small>tooltip</small></h3>
+        <div class="d"><span class="tip" tabindex="0">ROAS<span>광고 매출 ÷ 광고비</span></span><span style="font-size:13px;color:var(--sub)">← 마우스를 올려 보세요</span></div>
+        <p class="mean">마우스를 올리면 잠깐 뜨는 작은 설명 말풍선. 용어 설명, 차트의 정확한 숫자를 보여 줄 때 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>지표 이름</span><span>차트 숫자</span></div>
+        <div class="say">"지표 이름에 마우스 올리면 계산식 툴팁 뜨게"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="tell">
+    <h2>알려주기</h2>
+    <p>지금 무슨 일이 일어나는지 사용자에게 알려 주는 부품이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>모달 <small>modal · dialog</small></h3>
+        <div class="d" id="mdl"><button class="btnp" type="button" id="mdlOpen">상세 보기</button></div>
+        <p class="mean">화면 가운데 뜨고 <b>뒤가 어두워지는</b> 창. 이걸 닫기 전엔 뒤를 못 눌러요. 상세 정보, 확인 질문에 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>상세 정보</span><span>삭제 확인</span></div>
+        <div class="say">"행 누르면 상세 내용 모달로 띄워줘"</div></article>
+
+      <article class="t"><h3>토스트 <small>toast · snackbar</small></h3>
+        <div class="d" id="tst"><button class="btng" type="button" id="tstBtn">저장하기</button></div>
+        <p class="mean">아래에 잠깐 떴다가 <b>저절로 사라지는</b> 짧은 알림. "저장했어요"처럼 결과만 알려 줄 때 써요. 모달과 달리 하던 일을 막지 않아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>저장·복사 완료</span></div>
+        <div class="say">"저장되면 아래에 토스트로 알려줘"</div></article>
+
+      <article class="t"><h3>로딩 표시 <small>spinner · skeleton</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:10px;align-items:center"><div class="spin" aria-hidden="true"></div><span style="font-size:12.5px;color:var(--sub)">스피너: 빙글빙글 도는 것</span></div><div class="skel"></div><div class="skel" style="width:70%"></div><span style="font-size:12.5px;color:var(--sub)">스켈레톤: 자리만 회색으로 반짝이는 것</span></div>
+        <p class="mean">데이터를 불러오는 동안 기다리라고 보여 주는 것. 스켈레톤은 나올 모양을 미리 보여 줘서 덜 답답해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>데이터 불러오는 중</span></div>
+        <div class="say">"불러오는 동안 스켈레톤 보여줘"</div></article>
+
+      <article class="t"><h3>빈 상태 <small>empty state</small></h3>
+        <div class="d" style="flex-direction:column;gap:4px"><b style="font-size:13px">조건에 맞는 상품이 없어요</b><span style="font-size:12px;color:var(--sub)">기간을 넓히거나 필터를 줄여 보세요</span></div>
+        <p class="mean">보여 줄 데이터가 하나도 없을 때 나오는 안내. 빈칸으로 두지 않고 왜 비었는지, 뭘 하면 되는지 알려 줘요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>검색 결과 없음</span><span>빈 목록</span></div>
+        <div class="say">"결과 없으면 빈 상태 문구 보여줘"</div></article>
+
+      <article class="t"><h3>페이지 넘김 <small>pagination · 더 보기</small></h3>
+        <div class="d"><div class="seg" id="pg"><button type="button" aria-pressed="false">‹</button><button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">›</button></div></div>
+        <p class="mean">긴 목록을 쪽으로 나눠 넘기는 것. 아래에 '더 보기' 버튼으로 이어 붙이는 방식도 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>긴 표</span><span>게시판</span></div>
+        <div class="say">"표는 50줄씩 페이지로 나눠줘"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="move">
+    <h2>움직임</h2>
+    <p>사용자가 손대면 반응하는 것들이에요. 묶어서 '인터랙션'이라고 불러요.</p>
+    <div class="grid">
+      <article class="t"><h3>드래그 앤 드롭 <small>drag and drop</small></h3>
+        <div class="d"><div class="drag" id="drg"><div draggable="true">메일</div><div draggable="true">캘린더</div><div draggable="true">메모</div></div></div>
+        <p class="mean">끌어다 놓아서 옮기는 것. 순서를 바꾸면 '드래그 정렬'이에요. 위 목록을 끌어 보세요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>바로가기 순서</span><span>할 일 순서</span></div>
+        <div class="say">"카드 순서를 끌어서 바꿀 수 있게"</div></article>
+
+      <article class="t"><h3>호버 <small>hover</small></h3>
+        <div class="d"><div class="hov" tabindex="0">마우스를 올려 보세요</div></div>
+        <p class="mean">마우스를 올렸을 때(누르기 전) 살짝 바뀌는 것. 누를 수 있다는 신호예요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>버튼</span><span>표 줄</span></div>
+        <div class="say">"표 줄에 마우스 올리면 색 바뀌게"</div></article>
+
+      <article class="t"><h3>반응형 <small>responsive</small></h3>
+        <div class="d" style="gap:6px"><div class="kpi" style="min-width:0;flex:1"><em>넓은 화면</em><b style="font-size:14px">4칸</b></div><div class="kpi" style="min-width:0;flex:1"><em>좁은 화면</em><b style="font-size:14px">1칸</b></div></div>
+        <p class="mean">화면 너비에 맞춰 배치가 알아서 바뀌는 것. 넓으면 카드 4개가 한 줄, 휴대폰이면 한 줄에 하나. 이 페이지도 창을 줄이면 바뀌어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>모든 웹 화면</span></div>
+        <div class="say">"좁은 화면에선 카드가 한 줄씩 쌓이게"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="dev">
+    <h2>개발·데이터</h2>
+    <p>화면 뒤에서 데이터를 가져오고, 쌓고, 올리는 일에 쓰는 말이에요. 회의에서 자주 나오는데 막상 물어보기 애매한 것들이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>API · 오픈 API <small>API · Open API</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch"><div class="flow"><span class="node">내 화면</span><span class="arr">→ 요청</span><span class="node hl">API</span><span class="arr">→</span><span class="node">상대 DB</span></div><button class="btng" type="button" id="apiBtn" style="align-self:center">상품 정보 요청하기</button><div class="code empty" id="apiOut">버튼을 누르면 응답이 와요</div></div>
+        <p class="mean">프로그램끼리 데이터를 주고받는 <b>정해진 창구</b>. "이거 주세요" 하고 요청하면 정해진 모양으로 답을 줘요. 다른 회사·팀이 쓰라고 열어 둔 API를 <b>오픈 API</b>라고 해요. 보통 <b>지금 이 순간(실시간)</b> 데이터를 가져올 때 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>실시간 주문·상품 조회</span><span>광고 성과 가져오기</span></div>
+        <div class="say">"이 숫자는 API로 실시간으로 가져와줘"</div></article>
+
+      <article class="t"><h3>데이터베이스 <small>DB · database</small></h3>
+        <div class="d" style="padding:8px"><table class="tbl"><thead><tr><th>주문번호</th><th>상품</th><th>금액</th></tr></thead><tbody><tr><td>1001</td><td>가방</td><td class="n">120,000</td></tr><tr><td>1002</td><td>지갑</td><td class="n">45,000</td></tr></tbody></table></div>
+        <p class="mean">데이터를 표 모양으로 쌓아 두는 <b>창고</b>. 엑셀 시트 여러 장이 서로 연결된 것과 비슷해요. 꺼내 보는 명령을 <b>쿼리</b>라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>주문·회원·상품 기록</span></div>
+        <div class="say">"이 데이터는 DB에 매일 쌓아 둬줘"</div></article>
+
+      <article class="t"><h3>수파베이스 <small>Supabase</small></h3>
+        <div class="d"><div class="flow"><span class="node hl">수파베이스</span><span class="arr">=</span><span class="node">DB</span><span class="arr">+</span><span class="node">로그인</span><span class="arr">+</span><span class="node">서버 함수</span></div></div>
+        <p class="mean">데이터베이스·로그인·서버 기능을 <b>한곳에서 빌려 쓰는</b> 서비스. 서버를 직접 차리지 않아도 돼요. 운영 DB를 직접 건드리지 않게 <b>어제까지의 데이터를 복사해 두는 창고</b>로도 많이 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>대시보드 데이터 보관</span><span>로그인</span></div>
+        <div class="say">"전일까지 데이터는 수파베이스에서 가져와줘"</div></article>
+
+      <article class="t"><h3>호스팅 · 베셀 <small>hosting · Vercel</small></h3>
+        <div class="d"><div class="flow"><span class="node">index.html</span><span class="arr">→ 올리기</span><span class="node hl">호스팅</span><span class="arr">→</span><span class="node">https://내사이트…</span></div></div>
+        <p class="mean">내가 만든 웹 화면을 <b>인터넷 주소로 열리게</b> 올려 두는 것. 베셀(Vercel)·깃허브 페이지·넷리파이·레일웨이가 대표적인 호스팅 서비스예요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>사내 도구 화면</span><span>개인 페이지</span></div>
+        <div class="say">"이 화면 베셀에 올려서 링크로 공유해줘"</div></article>
+
+      <article class="t"><h3>깃허브 · 푸시 <small>GitHub · push · commit</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:4px;font-size:12.5px"><div class="node" style="font-weight:500">✔ 표 정렬 추가 <span style="color:var(--sub)">· 오늘</span></div><div class="node" style="font-weight:500">✔ 필터 버그 수정 <span style="color:var(--sub)">· 어제</span></div><div class="node" style="font-weight:500">✔ 처음 만듦 <span style="color:var(--sub)">· 지난주</span></div></div>
+        <p class="mean">코드를 <b>변경 기록과 함께</b> 보관하는 곳. 바꾼 내용을 한 번 저장하는 걸 <b>커밋</b>, 그걸 깃허브에 올리는 걸 <b>푸시</b>라고 해요. 언제든 예전 상태로 되돌릴 수 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>코드 보관</span><span>배포 시작 신호</span></div>
+        <div class="say">"고친 거 커밋하고 푸시해줘"</div></article>
+
+      <article class="t"><h3>웹훅 <small>webhook</small></h3>
+        <div class="d" style="flex-direction:column;gap:8px" id="wh"><div class="flow"><span class="node">상대 서비스</span><span class="arr">→ 알아서 알림</span><span class="node hl">내 주소</span></div><button class="btnp" type="button" id="whBtn">새 주문 발생시키기</button><div id="whOut" style="min-height:26px"></div></div>
+        <p class="mean">무슨 일이 생기면 상대가 <b>먼저 알려 주는</b> 방식. 내가 "새 주문 있어?" 하고 계속 묻는 대신, 생기는 순간 정해 둔 주소로 알림이 와요. 택배 조회를 계속 누르기 vs 도착 문자 받기의 차이예요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>메신저 알림</span><span>자동 배포</span></div>
+        <div class="say">"작업 끝나면 웹훅으로 채널에 알림 보내줘"</div></article>
+
+      <article class="t"><h3>GA4 · 이벤트 · 파라미터 <small>event · params</small></h3>
+        <div class="d"><div class="ev"><b>📄 view_item (상세페이지 조회)</b><ul><li>상품번호: 12345</li><li>가격: 120,000</li><li>카테고리: 가방</li></ul></div></div>
+        <p class="mean"><b>GA4</b>는 구글 애널리틱스예요. 사용자의 행동 하나하나(상세페이지 조회, 장바구니 담기)를 <b>이벤트</b>로 기록하고, 이벤트에 붙는 상세 정보(상품번호·가격)를 <b>파라미터</b>라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>유입·전환 분석</span><span>CRM 발송 조건</span></div>
+        <div class="say">"상세페이지 조회 이벤트에 상품번호 파라미터도 실어줘"</div></article>
+
+      <article class="t"><h3>빅쿼리 · 조회 용량 <small>BigQuery</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:6px;font-size:12.5px"><div style="display:flex;justify-content:space-between"><span>오늘 읽은 양</span><b style="font-family:var(--f-mono)">53GB / 100GB</b></div><div class="meter"><i style="width:53%"></i></div><span style="color:var(--sub)">읽은 양만큼 요금이 나가요</span></div>
+        <p class="mean">구글의 대용량 데이터 창고. GA4 원본 이벤트가 여기 쌓여요. <b>읽은 데이터 양만큼 돈이 나가고</b> 하루 한도가 있어요. 파라미터는 한 칸에 묶여 저장돼서, 하나만 꺼내도 묶음 전체를 읽은 것으로 계산돼요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>GA4 원본 분석</span></div>
+        <div class="say">"날짜를 좁혀서 빅쿼리 읽는 양을 줄여줘"</div></article>
+
+      <article class="t"><h3>헤비 쿼리 <small>heavy query</small></h3>
+        <div class="d"><div class="spin" aria-hidden="true"></div><span style="font-size:12.5px;color:var(--sub)">1년치 전체 주문을 한 번에 조회 중… 사이트도 같이 느려져요</span></div>
+        <p class="mean">데이터를 너무 많이 읽거나 복잡하게 계산해서 <b>DB에 큰 부담을 주는 조회</b>. 운영 DB에서 돌리면 실제 서비스가 느려질 수 있어서 막아 두는 경우가 많아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>긴 기간 원본 조회</span></div>
+        <div class="say">"헤비 쿼리 말고 미리 집계해 둔 걸로 보여줘"</div></article>
+
+      <article class="t"><h3>개인정보 마스킹 <small>PI · masking</small></h3>
+        <div class="d" style="flex-direction:column;gap:8px"><div style="display:flex;gap:8px;align-items:center"><button class="sw" type="button" role="switch" aria-checked="true" id="mk" aria-label="마스킹"></button><span style="font-size:13px">마스킹 <b id="mkT">켬</b></span></div><div class="code" id="mkOut" style="text-align:center"></div></div>
+        <p class="mean"><b>PI</b>는 이름·연락처·이메일·주소처럼 사람을 알아볼 수 있는 개인정보예요. <b>마스킹</b>은 그걸 별표로 가리는 것. 가져올 때도, 화면에 보여 줄 때도 가리는 게 원칙이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>회원 목록</span><span>발송 대상 확인</span></div>
+        <div class="say">"연락처는 가운데 네 자리 마스킹해줘"</div></article>
+
+      <article class="t"><h3>MCP <small>Model Context Protocol</small></h3>
+        <div class="d"><div class="flow"><span class="node">AI(클로드 등)</span><span class="arr">⇄</span><span class="node hl">MCP</span><span class="arr">⇄</span><span class="node">우리 시스템</span></div></div>
+        <p class="mean">AI가 우리 시스템에 <b>직접 붙어서</b> 데이터를 조회하거나 작업하게 해 주는 연결 방식. AI용 콘센트라고 생각하면 돼요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>AI로 데이터 조회</span><span>AI로 작업 자동화</span></div>
+        <div class="say">"이 도구도 MCP로 연결해서 AI가 쓸 수 있게"</div></article>
+
+      <article class="t"><h3>CRM · 내재화 <small>CRM · in-house</small></h3>
+        <div class="d"><div class="bubble">🛍️ 장바구니에 담은 상품이 지금 10% 할인 중이에요!</div></div>
+        <p class="mean"><b>CRM</b>은 고객을 묶어 관리하고 문자·푸시·알림톡을 보내는 일과 도구예요. <b>내재화</b>는 외부 솔루션을 빌려 쓰던 걸 직접 만들어 쓰는 것. 갈아타는 걸 <b>스위칭</b>이라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>재구매 유도 메시지</span><span>장바구니 알림</span></div>
+        <div class="say">"외부 CRM 툴 대신 내재화해서 자동 발송 만들자"</div></article>
+
+      <article class="t"><h3>엑스칼리드로우 <small>Excalidraw</small></h3>
+        <div class="d"><svg viewBox="0 0 260 70" width="100%" style="max-width:260px" class="sketch" aria-label="손그림 흐름도"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--ink)"><path d="M6 14 Q40 11 76 15 Q78 36 75 56 Q40 59 7 55 Q4 35 6 14Z"/><path d="M182 13 Q218 10 253 14 Q255 35 252 57 Q217 60 183 56 Q180 35 182 13Z"/><path d="M84 36 Q130 31 172 36" /><path d="M164 30 L173 36 L163 42"/></g><text x="41" y="40" text-anchor="middle" font-size="13" fill="currentColor" style="color:var(--ink)">화면</text><text x="217" y="40" text-anchor="middle" font-size="13" fill="currentColor" style="color:var(--ink)">DB</text></svg></div>
+        <p class="mean">손으로 그린 느낌의 <b>무료 그림판</b>(excalidraw.com). 네모·화살표만으로 흐름도나 화면 밑그림을 빠르게 그리고, 링크로 같이 그릴 수 있어요. 비슷한 도구로 피그잼·미로가 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>회의 중 구조 그리기</span><span>화면 초안</span></div>
+        <div class="say">"데이터 흐름 엑스칼리드로우로 대충 그려서 공유해줘"</div></article>
+
+      <article class="t"><h3>iOS · AOS <small>iOS · Android OS</small></h3>
+        <div class="d"><span class="node">🍎 iOS = 아이폰</span><span class="node">🤖 AOS = 안드로이드</span><span class="badge" style="background:var(--soft);color:var(--pick);border:1px solid var(--line)">v4.45.0</span></div>
+        <p class="mean">앱이 도는 두 운영체제. 앱은 둘을 따로 만들고 따로 심사받아서 <b>배포 날짜가 다를 수 있어요</b>. 4.45.0 같은 숫자는 앱 버전이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>앱 배포 일정</span><span>OS별 오류 확인</span></div>
+        <div class="say">"이번 수정은 iOS·AOS 둘 다 4.45.0에 들어가나요?"</div></article>
+    </div>
+  </section>
+
+  <footer>2026-12 기준으로 정리했어요.</footer>
+</main>
+
+<script>
+(function(){
+  function menu(sel, items, multi, label){
+    var box = document.getElementById(sel), btn = box.querySelector('button'), m = null, picked = {};
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(m){ m.remove(); m = null; btn.setAttribute('aria-expanded','false'); return; }
+      m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role','listbox');
+      m.innerHTML = items.map(function(t){ return multi ? '<label><input type="checkbox"' + (picked[t] ? ' checked' : '') + ' value="' + t + '"> ' + t + '</label>' : '<div role="option" data-v="' + t + '">' + t + '</div>'; }).join('');
+      box.appendChild(m); btn.setAttribute('aria-expanded','true');
+      m.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        if(multi){ var c = ev.target.closest('input'); if(!c) return; picked[c.value] = c.checked;
+          var on = Object.keys(picked).filter(function(k){ return picked[k]; });
+          btn.textContent = label + (on.length ? on.join(', ') : '전체'); }
+        else { var o = ev.target.closest('[data-v]'); if(!o) return; btn.textContent = label + o.getAttribute('data-v'); m.remove(); m = null; btn.setAttribute('aria-expanded','false'); }
+      });
+    });
+    document.addEventListener('click', function(){ if(m){ m.remove(); m = null; btn.setAttribute('aria-expanded','false'); } });
+  }
+  menu('dd1', ['최근 7일','최근 30일','이번 달','지난달'], false, '기간: ');
+  menu('dd2', ['메타','구글','네이버','카카오'], true, '매체: ');
+
+  function single(id){ var g = document.getElementById(id); g.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return;
+    [].forEach.call(g.querySelectorAll('button'), function(o){ o.setAttribute('aria-pressed', String(o === b)); }); }); }
+  single('seg1'); single('pg');
+
+  var tab = document.getElementById('tab1'), tp = document.getElementById('tab1p');
+  tab.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return;
+    [].forEach.call(tab.querySelectorAll('button'), function(o){ o.setAttribute('aria-selected', String(o === b)); });
+    tp.textContent = b.textContent + ' 화면이 보여요'; });
+
+  document.getElementById('chip1').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
+
+  var sw = document.getElementById('sw1'), swt = document.getElementById('sw1t');
+  sw.addEventListener('click', function(){ var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', String(on)); swt.textContent = '취소 주문 포함: ' + (on ? '켬' : '끔'); });
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var k = document.getElementById('kpiN'), target = 48210000;
+  function won(v){ return Math.round(v / 10000).toLocaleString('ko-KR') + '만'; }
+  if(reduce) k.textContent = won(target);
+  else { var t0 = null; requestAnimationFrame(function f(ts){ if(!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); k.textContent = won(target * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(f); }); }
+
+  var tb = document.getElementById('tbl1'), asc = {};
+  tb.querySelector('thead').addEventListener('click', function(e){ var th = e.target.closest('th[data-k]'); if(!th) return;
+    var c = +th.getAttribute('data-k'); asc[c] = !asc[c];
+    var rows = [].slice.call(tb.tBodies[0].rows).sort(function(a, b){ var x = parseFloat(a.cells[c].textContent), y = parseFloat(b.cells[c].textContent); return asc[c] ? x - y : y - x; });
+    rows.forEach(function(r){ tb.tBodies[0].appendChild(r); }); });
+
+  var md = document.getElementById('mdl');
+  document.getElementById('mdlOpen').addEventListener('click', function(){
+    var bg = document.createElement('div'); bg.className = 'modalbg';
+    bg.innerHTML = '<div class="modal" role="dialog" aria-label="상세"><b>상품 A 상세</b><div style="color:var(--sub);margin:4px 0 8px">광고비 12만 · 매출 48만</div><button class="btnp" type="button">닫기</button></div>';
+    md.appendChild(bg); bg.querySelector('button').focus();
+    bg.addEventListener('click', function(e){ if(e.target === bg || e.target.tagName === 'BUTTON') bg.remove(); });
+  });
+
+  var ts = document.getElementById('tst');
+  document.getElementById('tstBtn').addEventListener('click', function(){
+    var old = ts.querySelector('.toast'); if(old) old.remove();
+    var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = '저장했어요'; ts.appendChild(t);
+    setTimeout(function(){ t.remove(); }, 1800);
+  });
+
+  // API: 요청 → 잠깐 기다림 → 응답
+  var apiBtn = document.getElementById('apiBtn'), apiOut = document.getElementById('apiOut');
+  apiBtn.addEventListener('click', function(){
+    apiOut.className = 'code empty'; apiOut.textContent = '요청 보내는 중…';
+    setTimeout(function(){ apiOut.className = 'code pop'; apiOut.textContent = '{\n  "상품번호": 12345,\n  "상품명": "가방",\n  "가격": 120000,\n  "재고": 3\n}'; }, 600);
+  });
+
+  // 웹훅: 버튼을 누르면 알림이 "알아서" 도착
+  var whOut = document.getElementById('whOut'), n = 0;
+  document.getElementById('whBtn').addEventListener('click', function(){
+    n++; var p = document.createElement('div'); p.className = 'ping pop'; p.setAttribute('role','status');
+    p.textContent = '📩 웹훅 도착: 새 주문 #' + (1000 + n);
+    whOut.innerHTML = ''; whOut.appendChild(p);
+  });
+
+  // 마스킹
+  var mk = document.getElementById('mk'), mkT = document.getElementById('mkT'), mkOut = document.getElementById('mkOut');
+  function paint(){ var on = mk.getAttribute('aria-checked') === 'true'; mkT.textContent = on ? '켬' : '끔';
+    mkOut.textContent = on ? '홍*동 · 010-****-5678 · ho***@mail.com' : '홍길동 · 010-1234-5678 · hong@mail.com'; }
+  mk.addEventListener('click', function(){ mk.setAttribute('aria-checked', String(mk.getAttribute('aria-checked') !== 'true')); paint(); });
+  paint();
+
+  // 용어 이름: 누르면 "한글(영어)"로 복사 + 검색용 글자 모으기
+  [].forEach.call(document.querySelectorAll('.t h3'), function(h){
+    var sm = h.querySelector('small'), name = h.firstChild.textContent.trim(), en = sm ? sm.textContent.trim() : '';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nm'; b.textContent = name; b.title = '눌러서 복사';
+    h.replaceChild(b, h.firstChild); h.insertBefore(document.createTextNode(' '), b.nextSibling);
+    h.parentNode.setAttribute('data-k', (name + ' ' + en + ' ' + h.parentNode.textContent).toLowerCase());
+    b.addEventListener('click', function(){
+      var txt = name + (en ? ' (' + en.split('·')[0].trim() + ')' : '');
+      function done(){ b.classList.add('ok'); setTimeout(function(){ b.classList.remove('ok'); }, 1200); }
+      function sel(){ var r = document.createRange(); r.selectNodeContents(b); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      try{ navigator.clipboard.writeText(txt).then(done, sel); }catch(e){ sel(); }
+    });
+  });
+
+  var q = document.getElementById('q'), nr = document.getElementById('noresult');
+  function find(){
+    var v = q.value.trim().toLowerCase(), any = false;
+    [].forEach.call(document.querySelectorAll('.grp'), function(g){
+      var c = 0; [].forEach.call(g.querySelectorAll('.t'), function(t){ var ok = !v || t.getAttribute('data-k').indexOf(v) >= 0; t.hidden = !ok; t.classList.toggle('hit', !!v && ok); if(ok) c++; });
+      g.hidden = c === 0; if(c) any = true;
+    });
+    nr.hidden = any;
+  }
+  q.addEventListener('input', find);
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+    if(e.key === 'Escape' && document.activeElement === q){ q.value = ''; find(); q.blur(); }
+  });
+
+  var dg = document.getElementById('drg'), cur = null;
+  dg.addEventListener('dragstart', function(e){ cur = e.target; e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', ''); }catch(x){} cur.style.opacity = .4; });
+  dg.addEventListener('dragover', function(e){ var o = e.target.closest('#drg > div'); if(!o || o === cur) return; e.preventDefault();
+    [].forEach.call(dg.children, function(c){ c.classList.remove('over'); }); o.classList.add('over'); });
+  dg.addEventListener('drop', function(e){ var o = e.target.closest('#drg > div'); e.preventDefault(); if(o && cur && o !== cur) dg.insertBefore(cur, o); });
+  dg.addEventListener('dragend', function(){ if(cur) cur.style.opacity = 1; cur = null; [].forEach.call(dg.children, function(c){ c.classList.remove('over'); }); });
+})();
+</script>
+</body>
+</html>
