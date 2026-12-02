@@ -196,6 +196,38 @@ input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--navy
 .dots{display:flex;flex-wrap:wrap;gap:3px;margin:0 auto 4px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--pick)}
 input[type=range]{width:100%}
+/* 오늘의 퀴즈 */
+.quiz{max-width:760px;width:100%;margin:0 auto}
+.quiz #quizBox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}
+.qhead b{color:var(--pick)}
+.qmeta{color:var(--sub);font-size:13px}
+.qmeta b{color:var(--ink)}
+.qprog{display:flex;gap:5px;align-items:center;margin-bottom:12px;font-size:12px;color:var(--sub)}
+.qprog i{width:22px;height:5px;border-radius:3px;background:var(--line)}
+.qprog i.past{background:#6E5AA8}.qprog i.now{background:var(--navy)}
+.qprog span{margin-left:6px}
+.qask{font-size:13px;color:var(--sub);margin-bottom:6px}
+.qdesc{font-size:16px;line-height:1.7;background:var(--soft);border-radius:10px;padding:14px;margin-bottom:12px}
+.qterm{font-size:24px;font-weight:800;margin-bottom:12px}
+.qterm small{font-family:var(--f-mono);font-size:12px;color:var(--sub);font-weight:500}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:12px;font-size:15px;font-weight:700;text-align:left}
+.qopt.long{font-size:13px;font-weight:500;line-height:1.5}
+.qopt:hover:not(:disabled){border-color:var(--navy)}
+.qopt:disabled{cursor:default}
+.qopt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.qopt.wrong{border-color:var(--red);color:var(--red)}
+.qfb{margin-top:12px;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.6;background:var(--soft)}
+.qfb.ok > b:first-child{color:var(--ok)}.qfb.no > b:first-child{color:var(--red)}
+.qnav{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.qnav .ab{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700}
+.qend{text-align:center;padding:10px 0}
+.qscore{font-size:44px;font-weight:900;color:var(--pick)}
+.qwrong{display:flex;flex-wrap:wrap;gap:6px}
+.mtabs{flex-wrap:wrap}
+.mtabs .qtab{margin-left:auto}
+@media (max-width:640px){.qopts{grid-template-columns:1fr}.mtabs button{padding:8px 10px;font-size:14px}.mtabs .qtab{margin-left:0}}
 /* 상단 탭 */
 .mtabs{display:flex;gap:0;border-bottom:1px solid var(--line)}
 .mtabs button{border:0;background:none;color:var(--sub);font-size:16px;font-weight:800;padding:10px 18px;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -249,12 +281,15 @@ body.editing{padding-bottom:80px}
     <button type="button" role="tab" data-tab="ui" aria-selected="true">화면 용어 <span class="cnt"></span></button>
     <button type="button" role="tab" data-tab="dev" aria-selected="false">개발·데이터 <span class="cnt"></span></button>
     <button type="button" role="tab" data-tab="crm" aria-selected="false">CRM·실험 <span class="cnt"></span></button>
+    <button type="button" role="tab" data-tab="mkt" aria-selected="false">마케팅 <span class="cnt"></span></button>
+    <button type="button" role="tab" data-tab="quiz" aria-selected="false" class="qtab">🧠 오늘의 퀴즈 <span class="cnt"></span></button>
   </div>
   <nav class="toc" aria-label="묶음 목록" id="toc">
-    <a href="#layout" data-tab="ui">레이아웃</a><a href="#pick" data-tab="ui">고르기</a><a href="#hold" data-tab="ui">담기</a><a href="#show" data-tab="ui">보여주기</a><a href="#tell" data-tab="ui">알려주기</a><a href="#move" data-tab="ui">움직임</a><a href="#design" data-tab="ui">디자인 기본</a><a href="#dev" data-tab="dev">개발 기본</a><a href="#data" data-tab="dev">데이터 · 분석</a><a href="#crm" data-tab="crm">CRM 기본</a><a href="#crm-msg" data-tab="crm">메시지 · 채널</a><a href="#crm-exp" data-tab="crm">실험 · 통계</a>
+    <a href="#layout" data-tab="ui">레이아웃</a><a href="#pick" data-tab="ui">고르기</a><a href="#hold" data-tab="ui">담기</a><a href="#show" data-tab="ui">보여주기</a><a href="#tell" data-tab="ui">알려주기</a><a href="#move" data-tab="ui">움직임</a><a href="#design" data-tab="ui">디자인 기본</a><a href="#dev" data-tab="dev">개발 기본</a><a href="#data" data-tab="dev">데이터 · 분석</a><a href="#crm" data-tab="crm">CRM 기본</a><a href="#crm-msg" data-tab="crm">메시지 · 채널</a><a href="#crm-exp" data-tab="crm">실험 · 통계</a><a href="#mkt" data-tab="mkt">광고 지표</a><a href="#mkt-ops" data-tab="mkt">광고 운영</a><a href="#mkt-measure" data-tab="mkt">측정 · 유입</a>
   </nav>
   <p class="hint">용어 이름을 누르면 복사돼요. 요청할 때 그대로 붙여 넣으면 돼요.</p>
   <div class="noresult" id="noresult" hidden="">찾는 용어가 없어요. 다른 말로 찾아보세요.</div>
+  <section class="quiz" id="quiz" hidden><div id="quizBox"></div></section>
 
   <section class="grp" id="layout">
     <h2>레이아웃</h2>
@@ -803,18 +838,6 @@ body.editing{padding-bottom:80px}
         <div class="used"><b>자주 쓰는 곳</b><span>데이터 기준 확인</span></div>
         <div class="say">"이 숫자는 실시간이에요, 어제 기준이에요?"</div></article>
 
-      <article class="t"><h3>UTM <small>utm parameters</small></h3>
-        <div class="d"><div class="code" style="font-size:11px;white-space:pre-wrap">…/event?<span style="color:var(--pick)">utm_source</span>=meta&amp;<span style="color:var(--ok)">utm_medium</span>=cpc&amp;<span style="color:var(--pink)">utm_campaign</span>=winter</div></div>
-        <p class="mean">링크 끝에 붙여 어디서 들어왔는지 알려 주는 꼬리표.<br>source는 어디서, medium은 어떤 방식으로, campaign은 어떤 캠페인으로 왔는지예요.</p>
-        <div class="used"><b>자주 쓰는 곳</b><span>광고 링크</span><span>유입 분석</span></div>
-        <div class="say">"광고 링크마다 UTM 다르게 붙여 주세요"</div></article>
-
-      <article class="t"><h3>어트리뷰션 <small>attribution</small></h3>
-        <div class="d"><div class="flow"><span class="node">메타 광고</span><span class="arr">→</span><span class="node">검색</span><span class="arr">→</span><span class="node hl">구매 🛍️</span></div></div>
-        <p class="mean">구매가 어느 광고 덕분인지 공을 나눠 주는 규칙.<br>마지막에 누른 곳에 다 주면 '라스트 클릭'이에요. 매체마다 기준이 달라서 숫자가 서로 안 맞아요.</p>
-        <div class="used"><b>자주 쓰는 곳</b><span>광고 성과 비교</span><span>ROAS</span></div>
-        <div class="say">"이 구매는 어떤 어트리뷰션 기준이에요?"</div></article>
-
       <article class="t"><h3>퍼널 <small>funnel</small></h3>
         <div class="d" style="flex-direction:column;align-items:stretch;gap:3px;font-size:11.5px"><div class="fn" style="width:100%">방문 1,000</div><div class="fn" style="width:62%">상세 조회 420</div><div class="fn" style="width:34%">장바구니 120</div><div class="fn" style="width:18%">구매 40</div></div>
         <p class="mean">방문부터 구매까지 단계별로 몇 명이 남는지 보는 것.<br>어느 단계에서 많이 빠지는지(이탈) 찾을 때 써요.</p>
@@ -1040,6 +1063,205 @@ body.editing{padding-bottom:80px}
     </div>
   </section>
 
+
+  <section class="grp" id="mkt" data-tab="mkt">
+    <h2>광고 지표</h2>
+    <p>광고가 돈값을 했는지 볼 때 쓰는 숫자예요. 대부분 "무엇 ÷ 무엇"이라 공식만 알면 쉬워요.</p>
+    <div class="grid">
+      <article class="t"><h3>ROAS <small>return on ad spend</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:6px;font-size:12px"><label style="display:flex;gap:8px;align-items:center"><span style="width:52px">광고비</span><input type="range" id="roasC" min="10" max="300" value="100" aria-label="광고비"><b id="roasCv" style="width:56px;text-align:right">100만</b></label><label style="display:flex;gap:8px;align-items:center"><span style="width:52px">광고 매출</span><input type="range" id="roasR" min="0" max="1500" step="10" value="420" aria-label="광고 매출"><b id="roasRv" style="width:56px;text-align:right">420만</b></label><div style="text-align:center;font-size:20px;font-weight:800;font-family:var(--f-mono)" id="roasV">420%</div></div>
+        <p class="mean">광고비 1원으로 매출을 얼마 냈는지.<br>광고 매출 ÷ 광고비 × 100이에요. 400%면 100만 원 써서 400만 원 팔았다는 뜻이에요. 위 막대를 끌어 보세요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매체별 성과 비교</span><span>예산 늘릴지 판단</span></div>
+        <div class="say">"이번 주 메타 ROAS 몇 퍼센트 나왔어요?"</div></article>
+
+      <article class="t"><h3>ROI <small>return on investment</small></h3>
+        <div class="d" style="gap:10px"><div class="kpi"><em>ROAS · 매출 기준</em><b>400%</b></div><div class="kpi"><em>ROI · 이익 기준</em><b>20%</b></div></div>
+        <p class="mean">쓴 돈 대비 '남은 이익'이 얼마인지.<br>ROAS는 매출, ROI는 원가·수수료까지 뺀 이익으로 봐요. ROAS가 높아도 마진이 얇으면 ROI는 낮을 수 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>사업성 판단</span><span>경영 보고</span></div>
+        <div class="say">"ROAS 말고 실제 남는 ROI로도 봐 주세요"</div></article>
+
+      <article class="t"><h3>CPA <small>cost per action</small></h3>
+        <div class="d"><div class="kpi"><em>광고비 100만 ÷ 구매 40건</em><b>2만 5천</b><i style="color:var(--sub)">구매 한 건 얻는 데 든 돈</i></div></div>
+        <p class="mean">원하는 행동(구매·가입) 한 건을 얻는 데 든 광고비.<br>광고비 ÷ 전환 수예요. 낮을수록 싸게 얻은 거예요. 구매 기준이면 CPP라고도 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>가입·구매 캠페인</span><span>목표 단가</span></div>
+        <div class="say">"가입 캠페인 CPA 목표는 5천 원으로 잡아요"</div></article>
+
+      <article class="t"><h3>CAC <small>customer acquisition cost</small></h3>
+        <div class="d"><div class="flow"><span class="node">광고비</span><span class="arr">+</span><span class="node">쿠폰</span><span class="arr">+</span><span class="node">기타</span><span class="arr">÷</span><span class="node hl">새 고객 수</span></div></div>
+        <p class="mean">새 고객 한 명을 데려오는 데 든 전체 비용.<br>광고비만 보는 CPA와 달리 쿠폰·프로모션 비용까지 넣어요. LTV보다 낮아야 남아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>신규 고객 확보</span><span>LTV와 비교</span></div>
+        <div class="say">"첫 구매 쿠폰까지 넣으면 CAC가 얼마예요?"</div></article>
+
+      <article class="t"><h3>CPC <small>cost per click</small></h3>
+        <div class="d"><div class="kpi"><em>광고비 100만 ÷ 클릭 2,500</em><b>400원</b></div></div>
+        <p class="mean">클릭 한 번에 든 광고비.<br>광고비 ÷ 클릭 수예요. 검색 광고는 클릭할 때만 돈을 내는 경우가 많아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>검색 광고</span><span>입찰가 정하기</span></div>
+        <div class="say">"키워드별 CPC 높은 순으로 보여 주세요"</div></article>
+
+      <article class="t"><h3>CPM <small>cost per mille</small></h3>
+        <div class="d"><div class="kpi"><em>노출 1,000번당</em><b>5,200원</b></div></div>
+        <p class="mean">광고가 1,000번 보이는 데 든 비용.<br>광고비 ÷ 노출 수 × 1000이에요. 경쟁이 심한 시기(연말 등)엔 비싸져요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>메타·디스플레이 광고</span><span>시즌별 비용 비교</span></div>
+        <div class="say">"이번 달 CPM이 확 올랐는데 시즌 탓인가요?"</div></article>
+
+      <article class="t"><h3>CTR <small>click-through rate</small></h3>
+        <div class="d"><div class="kpi"><em>클릭 2,500 ÷ 노출 20만</em><b>1.25%</b></div></div>
+        <p class="mean">광고를 본 사람 중 누른 비율.<br>클릭 ÷ 노출이에요. 소재(이미지·문구)가 얼마나 눈길을 끄는지 보여 줘요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>소재 비교</span><span>문구 테스트</span></div>
+        <div class="say">"CTR 낮은 소재는 내리고 새로 만들어요"</div></article>
+
+      <article class="t"><h3>CPI <small>cost per install</small></h3>
+        <div class="d"><div class="kpi"><em>광고비 ÷ 앱 설치</em><b>1,800원</b><i style="color:var(--sub)">설치 한 건당</i></div></div>
+        <p class="mean">앱 설치 한 건을 얻는 데 든 광고비.<br>설치만 하고 안 쓰는 사람도 많아서, 설치 뒤 구매까지 같이 봐야 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>앱 설치 캠페인</span></div>
+        <div class="say">"CPI는 낮은데 구매로 이어졌는지도 봐 주세요"</div></article>
+
+      <article class="t"><h3>노출 · 도달 · 빈도 <small>impression · reach · frequency</small></h3>
+        <div class="d" style="gap:8px;font-size:12px"><div class="kpi" style="min-width:0"><em>노출</em><b style="font-size:16px">30만</b></div><div class="kpi" style="min-width:0"><em>도달</em><b style="font-size:16px">10만명</b></div><div class="kpi" style="min-width:0"><em>빈도</em><b style="font-size:16px">3회</b></div></div>
+        <p class="mean">노출은 광고가 보인 횟수, 도달은 본 사람 수, 빈도는 한 사람이 평균 몇 번 봤는지.<br>빈도가 너무 높으면 같은 사람에게 계속 보여서 질려요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>브랜딩 광고</span><span>소재 피로도 확인</span></div>
+        <div class="say">"빈도가 5회 넘으면 소재 바꿔 주세요"</div></article>
+
+      <article class="t"><h3>ACoS <small>advertising cost of sales</small></h3>
+        <div class="d"><div class="flow"><span class="node">ROAS 400%</span><span class="arr">⇄ 뒤집으면</span><span class="node hl">ACoS 25%</span></div></div>
+        <p class="mean">매출 중 광고비가 차지하는 비율.<br>광고비 ÷ 광고 매출이에요. ROAS를 뒤집은 값이라 낮을수록 좋아요. 쇼핑몰 안 광고에서 자주 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>판매자 광고</span><span>리테일 미디어</span></div>
+        <div class="say">"ACoS 30% 넘는 상품은 입찰 내려 주세요"</div></article>
+
+      <article class="t"><h3>iROAS · 증분 ROAS <small>incremental ROAS</small></h3>
+        <div class="d" style="gap:10px"><div class="kpi"><em>보이는 ROAS</em><b>600%</b></div><div class="kpi" style="box-shadow:0 0 0 1.5px var(--navy)"><em>iROAS</em><b>180%</b><i style="color:var(--sub)">광고 없었어도 산 사람 빼면</i></div></div>
+        <p class="mean">광고 '덕분에' 추가로 생긴 매출만으로 계산한 ROAS.<br>광고 안 했어도 샀을 사람(대조군)을 빼고 봐서 진짜 효과에 가까워요. 리타겟팅은 차이가 특히 커요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>리타겟팅 효과</span><span>예산 재배분</span></div>
+        <div class="say">"ROAS 높은 건 알겠고 iROAS로도 확인해 봐요"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="mkt-ops" data-tab="mkt">
+    <h2>광고 운영</h2>
+    <p>광고를 세팅하고 돌릴 때 쓰는 말이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>캠페인 · 광고그룹 · 소재 <small>campaign · ad set · creative</small></h3>
+        <div class="d" style="flex-direction:column;align-items:flex-start;gap:3px;font-size:12px"><span class="node hl">📁 캠페인 · 목표 (예: 구매)</span><span class="node" style="margin-left:18px">📂 광고그룹 · 대상·예산</span><span class="node" style="margin-left:36px">🖼 소재 · 이미지·문구</span></div>
+        <p class="mean">광고를 세 층으로 정리하는 구조.<br>캠페인에서 목표를, 광고그룹에서 대상·예산을, 소재에서 실제 보이는 이미지·문구를 정해요. 매체마다 이름이 조금씩 달라요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>광고 세팅</span><span>성과 보고 단위</span></div>
+        <div class="say">"광고그룹별로 쪼개서 성과 보여 주세요"</div></article>
+
+      <article class="t"><h3>소재 · 크리에이티브 피로도 <small>creative fatigue</small></h3>
+        <div class="d"><div class="bars" style="height:50px"><i class="hi" style="height:100%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:42%"></i><i style="height:30%"></i></div><span style="font-size:12px;color:var(--sub)">같은 소재 · 주차별 CTR ↓</span></div>
+        <p class="mean">같은 광고를 오래 보여 줘서 사람들이 질려 반응이 떨어지는 것.<br>CTR이 계속 내려가고 빈도가 올라가면 새 소재로 바꿀 때예요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>소재 교체 시점</span></div>
+        <div class="say">"CTR 계속 빠지는데 소재 피로도 같아요"</div></article>
+
+      <article class="t"><h3>입찰 · 자동 입찰 <small>bidding · auto bid</small></h3>
+        <div class="d" style="gap:8px"><span class="node">수동 · 클릭당 500원까지</span><span class="node hl">자동 · 목표 ROAS 400%</span></div>
+        <p class="mean">광고 자리를 따기 위해 얼마까지 낼지 정하는 것.<br>수동은 금액을 직접 정하고, 자동은 목표(ROAS·CPA)만 주면 매체가 알아서 조정해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>검색 광고</span><span>캠페인 세팅</span></div>
+        <div class="say">"이 캠페인은 목표 ROAS 자동 입찰로 바꿔요"</div></article>
+
+      <article class="t"><h3>예산 · 소진 <small>budget · spend</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:6px;font-size:12.5px"><div style="display:flex;justify-content:space-between"><span>일예산 50만 원</span><b>오후 3시 · 82% 소진</b></div><div class="meter"><i style="width:82%"></i></div></div>
+        <p class="mean">쓰기로 정한 광고비가 예산, 실제로 나간 돈이 소진.<br>일예산이 일찍 다 쓰이면 저녁 시간대엔 광고가 안 나가요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매일 점검</span><span>월 정산</span></div>
+        <div class="say">"오후에 예산 다 소진돼서 증액 필요해요"</div></article>
+
+      <article class="t"><h3>학습 기간 <small>learning phase</small></h3>
+        <div class="d"><span class="badge" style="background:var(--og);color:var(--orange)">학습 중 · 성과 흔들림</span><span class="arr">→ 약 1주</span><span class="badge" style="background:var(--okbg);color:var(--ok)">안정</span></div>
+        <p class="mean">새 광고나 큰 변경 뒤 매체가 누구에게 보여 줄지 배우는 기간.<br>이때는 성과가 들쭉날쭉해서, 며칠 만에 판단하거나 자꾸 고치면 학습이 다시 시작돼요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>메타·구글 자동 광고</span></div>
+        <div class="say">"학습 끝날 때까지 일주일은 건드리지 말아요"</div></article>
+
+      <article class="t"><h3>리타겟팅 <small>retargeting</small></h3>
+        <div class="d"><div class="flow"><span class="node">상품 보고 떠남</span><span class="arr">→</span><span class="node hl">다른 앱에서 그 상품 광고</span></div></div>
+        <p class="mean">우리 사이트·앱에 왔던 사람에게 다시 광고를 보여 주는 것.<br>이미 관심 있는 사람이라 ROAS는 높게 나오지만, 원래 살 사람도 섞여 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>장바구니 이탈자</span><span>상품 조회자</span></div>
+        <div class="say">"7일 안에 상세 본 사람만 리타겟팅해요"</div></article>
+
+      <article class="t"><h3>유사 타겟 <small>lookalike audience</small></h3>
+        <div class="d"><div class="flow"><span class="node">구매자 1만 명</span><span class="arr">→ 닮은 사람 찾기</span><span class="node hl">새 대상 100만 명</span></div></div>
+        <p class="mean">우리 고객과 비슷한 특징을 가진 새로운 사람을 매체가 찾아 주는 것.<br>신규 고객을 데려올 때 많이 써요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>신규 확보</span><span>메타 광고</span></div>
+        <div class="say">"VIP 고객 기준으로 유사 타겟 만들어 주세요"</div></article>
+
+      <article class="t"><h3>카탈로그 · 다이내믹 광고 <small>catalog · DPA</small></h3>
+        <div class="d" style="gap:6px"><div class="cardx" style="width:auto;text-align:center">👜<br><b>가방</b>120,000</div><div class="cardx" style="width:auto;text-align:center">👟<br><b>운동화</b>89,000</div><div class="cardx" style="width:auto;text-align:center">⌚<br><b>시계</b>350,000</div></div>
+        <p class="mean">상품 목록(카탈로그)을 매체에 연결해 두면, 사람마다 관심 있을 상품을 골라 자동으로 광고를 만들어 주는 것.<br>상품이 많은 쇼핑몰에 잘 맞아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>메타·구글 쇼핑 광고</span><span>리타겟팅</span></div>
+        <div class="say">"카탈로그 상품 가격이 실제랑 맞는지 확인해 주세요"</div></article>
+
+      <article class="t"><h3>검색 광고 · 키워드 <small>search ads · keyword</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:4px"><div class="inp" style="font-size:13px">🔍 구찌 카드지갑</div><div class="cardx" style="font-size:12px"><span class="badge" style="background:var(--soft);color:var(--pick);border:1px solid var(--line)">광고</span> 구찌 카드지갑 최대 20% 할인</div></div>
+        <p class="mean">사람이 검색한 단어(키워드)에 맞춰 검색 결과에 뜨는 광고.<br>사려고 마음먹은 사람이 검색하니까 구매로 잘 이어져요. 보통 클릭할 때 돈을 내요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>네이버·구글 검색</span><span>쇼핑 검색</span></div>
+        <div class="say">"전환 없는 키워드는 빼고 잘되는 키워드에 몰아요"</div></article>
+
+      <article class="t"><h3>랜딩 페이지 <small>landing page</small></h3>
+        <div class="d"><div class="flow"><span class="node">광고 클릭</span><span class="arr">→ 도착</span><span class="node hl">랜딩 페이지</span></div></div>
+        <p class="mean">광고를 눌렀을 때 처음 도착하는 페이지.<br>광고에서 말한 내용과 다르거나 느리게 열리면 바로 나가요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>기획전</span><span>이벤트 페이지</span></div>
+        <div class="say">"광고는 할인 얘긴데 랜딩이 메인이라 맞춰 주세요"</div></article>
+
+      <article class="t"><h3>퍼포먼스 · 브랜딩 마케팅 <small>performance · branding</small></h3>
+        <div class="d" style="gap:8px"><span class="node hl">퍼포먼스 · 지금 사게</span><span class="node">브랜딩 · 기억에 남게</span></div>
+        <p class="mean">퍼포먼스는 클릭·구매처럼 바로 숫자로 재는 광고, 브랜딩은 이름과 이미지를 알리는 광고.<br>브랜딩은 효과가 늦게, 넓게 나타나서 ROAS로만 보면 손해처럼 보여요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>예산 나누기</span><span>성과 기준 정하기</span></div>
+        <div class="say">"이건 브랜딩 캠페인이라 ROAS 말고 도달로 봐요"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="mkt-measure" data-tab="mkt">
+    <h2>측정 · 유입</h2>
+    <p>고객이 어디서 왔고, 어느 광고 덕분에 샀는지 따질 때 쓰는 말이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>UTM <small>utm parameters</small></h3>
+        <div class="d"><div class="code" style="font-size:11px;white-space:pre-wrap">…/event?<span style="color:var(--pick)">utm_source</span>=meta&amp;<span style="color:var(--ok)">utm_medium</span>=cpc&amp;<span style="color:var(--pink)">utm_campaign</span>=winter</div></div>
+        <p class="mean">링크 끝에 붙여 어디서 들어왔는지 알려 주는 꼬리표.<br>source는 어디서, medium은 어떤 방식으로, campaign은 어떤 캠페인으로 왔는지예요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>광고 링크</span><span>유입 분석</span></div>
+        <div class="say">"광고 링크마다 UTM 다르게 붙여 주세요"</div></article>
+
+      <article class="t"><h3>어트리뷰션 <small>attribution</small></h3>
+        <div class="d"><div class="flow"><span class="node">메타 광고</span><span class="arr">→</span><span class="node">검색</span><span class="arr">→</span><span class="node hl">구매 🛍️</span></div></div>
+        <p class="mean">구매가 어느 광고 덕분인지 공을 나눠 주는 규칙.<br>마지막에 누른 곳에 다 주면 '라스트 클릭'이에요. 매체마다 기준이 달라서 숫자가 서로 안 맞아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>광고 성과 비교</span><span>ROAS</span></div>
+        <div class="say">"이 구매는 어떤 어트리뷰션 기준이에요?"</div></article>
+
+      <article class="t"><h3>어트리뷰션 윈도우 · 클릭/조회 기여 <small>lookback window · click · view-through</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:4px;font-size:12px"><div style="display:flex;justify-content:space-between"><span>광고 클릭</span><span style="color:var(--sub)">———— 7일 ————</span><span>구매 ✓ 인정</span></div><div style="display:flex;justify-content:space-between;color:var(--sub)"><span>광고 보기만</span><span>—— 1일 ——</span><span>구매 ✓ 인정</span></div></div>
+        <p class="mean">광고를 보고 며칠 안에 산 것까지 그 광고 덕분으로 쳐 줄지 정한 기간.<br>누르고 산 건 클릭 기여, 보기만 하고 산 건 조회 기여예요. 매체마다 기간이 달라서 숫자가 안 맞아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매체 숫자 비교</span><span>보고 기준</span></div>
+        <div class="say">"메타는 7일 클릭 1일 조회 기준이라 숫자가 커요"</div></article>
+
+      <article class="t"><h3>MMP · 앱 측정 도구 <small>mobile measurement partner</small></h3>
+        <div class="d"><div class="flow"><span class="node">메타</span><span class="node">구글</span><span class="node">네이버</span><span class="arr">→</span><span class="node hl">MMP 한 기준으로</span></div></div>
+        <p class="mean">여러 매체의 앱 설치·구매 성과를 한 기준으로 모아 재는 도구.<br>매체마다 자기 공으로 세는 걸 막고, 중복 없이 비교할 수 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매체 간 비교</span><span>앱 광고 성과</span></div>
+        <div class="say">"매체 숫자 말고 MMP 기준으로 ROAS 봐요"</div></article>
+
+      <article class="t"><h3>픽셀 · 전환 API <small>pixel · conversion API</small></h3>
+        <div class="d"><div class="flow"><span class="node">구매 완료</span><span class="arr">→ 신호</span><span class="node hl">광고 매체</span></div></div>
+        <p class="mean">우리 사이트에서 일어난 구매·가입을 광고 매체에 알려 주는 연결.<br>브라우저에서 보내는 게 픽셀, 서버에서 바로 보내는 게 전환 API예요. 이게 빠지면 매체가 누구에게 광고할지 못 배워요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>메타·구글 광고 세팅</span><span>전환 누락 점검</span></div>
+        <div class="say">"구매 이벤트가 매체에 잘 들어가는지 확인해 주세요"</div></article>
+
+      <article class="t"><h3>오가닉 · 페이드 <small>organic · paid</small></h3>
+        <div class="d" style="gap:8px"><span class="node">🌱 오가닉 · 알아서 옴</span><span class="node hl">💰 페이드 · 광고로 옴</span></div>
+        <p class="mean">광고 없이 스스로 찾아온 유입이 오가닉, 광고를 통해 온 유입이 페이드.<br>광고를 끄면 오가닉도 같이 줄기도 해서, 둘은 완전히 따로 놀지 않아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>유입 비중 보고</span><span>광고 의존도</span></div>
+        <div class="say">"전체 유입 중 오가닉 비중이 얼마나 돼요?"</div></article>
+
+      <article class="t"><h3>제휴 마케팅 · CPS <small>affiliate · cost per sale</small></h3>
+        <div class="d"><div class="flow"><span class="node">제휴처 링크</span><span class="arr">→ 판매</span><span class="node hl">판매액의 일부 지급</span></div></div>
+        <p class="mean">다른 사이트·사람이 우리 상품을 소개하고, 팔린 만큼만 수수료를 주는 방식.<br>안 팔리면 돈이 안 나가서 위험이 적어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>가격 비교 사이트</span><span>제휴 링크</span></div>
+        <div class="say">"CPS 수수료율이랑 정산 기준부터 확인해요"</div></article>
+
+      <article class="t"><h3>리퍼러 <small>referrer</small></h3>
+        <div class="d"><div class="code" style="font-size:11.5px">들어온 곳: blog.naver.com/…</div></div>
+        <p class="mean">방문자가 바로 앞에 있던 페이지 주소.<br>UTM이 없어도 어디서 넘어왔는지 짐작할 수 있지만, 앱이나 일부 브라우저에선 비어 있는 경우가 많아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>유입 경로 분석</span></div>
+        <div class="say">"UTM 없는 유입은 리퍼러로 나눠 봐 주세요"</div></article>
+    </div>
+  </section>
+
   <footer>2026-12 기준으로 정리했어요.</footer>
 </main>
 
@@ -1175,6 +1397,13 @@ body.editing{padding-bottom:80px}
   }
   pvS.addEventListener('input', pvCalc); pvCalc();
 
+  // ROAS 계산기
+  var roasC = document.getElementById('roasC'), roasR = document.getElementById('roasR');
+  function roasCalc(){ var c = +roasC.value, r = +roasR.value, v = Math.round(r / c * 100);
+    document.getElementById('roasCv').textContent = c + '만'; document.getElementById('roasRv').textContent = r + '만';
+    var el = document.getElementById('roasV'); el.textContent = 'ROAS ' + v + '%'; el.style.color = v >= 100 ? 'var(--ok)' : 'var(--red)'; }
+  roasC.addEventListener('input', roasCalc); roasR.addEventListener('input', roasCalc); roasCalc();
+
   autoplay(md, mdBtn, function(){ openModal(true); }, 4200);
   autoplay(ts, tsBtn, showToast, 3200);
   autoplay(apiBtn.parentNode, apiBtn, callApi, 3800);
@@ -1204,7 +1433,8 @@ body.editing{padding-bottom:80px}
 
   // 상단 탭: 화면 용어 / 개발·데이터. 검색할 때는 두 탭을 모두 뒤진다
   var q = document.getElementById('q'), nr = document.getElementById('noresult'), toc = document.getElementById('toc');
-  var mt = document.querySelector('.mtabs'), curTab = /crm/.test(location.hash) ? 'crm' : /dev|data/.test(location.hash) ? 'dev' : 'ui';
+  var mt = document.querySelector('.mtabs'), curTab = /quiz/.test(location.hash) ? 'quiz' : /mkt/.test(location.hash) ? 'mkt' : /crm/.test(location.hash) ? 'crm' : /dev|data/.test(location.hash) ? 'dev' : 'ui';
+  var quizEl = document.getElementById('quiz'), hintEl = document.querySelector('.hint');
   function tabOf(g){ return g.getAttribute('data-tab') || 'ui'; }
   [].forEach.call(mt.querySelectorAll('button'), function(b){
     var tab = b.getAttribute('data-tab'), n = 0;
@@ -1221,8 +1451,12 @@ body.editing{padding-bottom:80px}
       var c = 0; [].forEach.call(g.querySelectorAll('.t'), function(t){ var ok = !v || t.getAttribute('data-k').indexOf(v) >= 0; t.hidden = !ok; t.classList.toggle('hit', !!v && ok); if(ok) c++; });
       g.hidden = c === 0 || (!v && tabOf(g) !== curTab); if(!g.hidden) any = true;
     });
-    nr.hidden = any;
+    var qz = !v && curTab === 'quiz';
+    quizEl.hidden = !qz; hintEl.hidden = qz; toc.hidden = toc.hidden || qz;
+    nr.hidden = any || qz;
+    if(qz && window.startQuiz) window.startQuiz();
   }
+  window.goTab = function(t){ curTab = t; q.value = ''; find(); };
   q.addEventListener('input', find);
   find();
   document.addEventListener('keydown', function(e){
@@ -1236,6 +1470,93 @@ body.editing{padding-bottom:80px}
     [].forEach.call(dg.children, function(c){ c.classList.remove('over'); }); o.classList.add('over'); });
   dg.addEventListener('drop', function(e){ var o = e.target.closest('#drg > div'); e.preventDefault(); if(o && cur && o !== cur) dg.insertBefore(cur, o); });
   dg.addEventListener('dragend', function(){ if(cur) cur.style.opacity = 1; cur = null; [].forEach.call(dg.children, function(c){ c.classList.remove('over'); }); });
+})();
+</script>
+
+<script>
+/* 오늘의 퀴즈: 날짜(한국시간)마다 5문제가 바뀐다. 기록은 이 브라우저에만 남는다. */
+(function(){
+  var box = document.getElementById('quizBox'), N = 5, KEY = 'glossary_quiz_log';
+  var tabName = {ui:'화면 용어', dev:'개발·데이터', crm:'CRM·실험', mkt:'마케팅'};
+  function today(){ return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul'}).format(new Date()); }
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function rng(seedStr){ var h = 2166136261; for(var i = 0; i < seedStr.length; i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function(){ h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(a, r){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // 용어 카드에서 문제 재료를 모은다
+  var terms = [].map.call(document.querySelectorAll('.grp .t'), function(t){
+    var h = t.querySelector('h3'), nm = t.querySelector('.nm'), name = (nm ? nm.textContent : h.firstChild.textContent).trim();
+    var en = (h.querySelector('small') || {}).textContent || '', g = t.closest('.grp'), m = t.querySelector('.mean');
+    if(!m) return null;
+    var parts = m.innerHTML.split(/<br\s*\/?>/i).map(function(p){ var d = document.createElement('div'); d.innerHTML = p; return d.textContent.trim(); });
+    return {el:t, name:name, en:en, mean:parts.join(' '), first:parts[0], tab:g.getAttribute('data-tab') || 'ui'};
+  }).filter(Boolean);
+  function masked(x, firstOnly){
+    var s = firstOnly ? x.first : x.mean, parts = x.name.split('·').concat(x.en.split('·')).map(function(p){ return p.trim(); }).filter(function(p){ return p.length >= 2; });
+    parts.sort(function(a, b){ return b.length - a.length; });
+    parts.forEach(function(p){ s = s.split(p).join('○○'); });
+    return s;
+  }
+
+  var qs, idx, score, wrong, round;
+  function build(seed){
+    var r = rng(seed), pick = shuffle(terms, r).slice(0, N);
+    return pick.map(function(x, i){
+      var same = terms.filter(function(o){ return o !== x && o.tab === x.tab; }), others = shuffle(same.length >= 3 ? same : terms.filter(function(o){ return o !== x; }), r).slice(0, 3);
+      var reverse = i % 2 === 1; // 짝수 번째는 '설명 → 용어', 홀수 번째는 '용어 → 설명'
+      return {t:x, reverse:reverse, opts:shuffle([x].concat(others), r)};
+    });
+  }
+  function streak(log){ // 오늘부터 하루씩 거슬러 기록이 있는 날을 센다(UTC 기준 날짜 계산이라 시간대 영향 없음)
+    var p = today().split('-'), t = Date.UTC(+p[0], +p[1] - 1, +p[2]), n = 0;
+    while(log[new Date(t).toISOString().slice(0, 10)] != null){ n++; t -= 86400000; } return n; }
+
+  window.startQuiz = function(force){
+    if(box.getAttribute('data-on') && !force) return;
+    box.setAttribute('data-on', '1');
+    round = round || 0;
+    qs = build(today() + (round ? '#' + round : '')); idx = 0; score = 0; wrong = [];
+    var log = load(), done = log[today()];
+    box.innerHTML = '<div class="qhead"><div><b>오늘의 퀴즈</b> · ' + today().replace(/-/g, '.') + '</div><div class="qmeta">🔥 연속 <b>' + streak(log) + '</b>일' + (done ? ' · 오늘 기록 ' + done + '/' + N : '') + '</div></div><div id="qBody"></div>';
+    show();
+  };
+  function show(){
+    var q = qs[idx], body = document.getElementById('qBody');
+    var dots = qs.map(function(_, i){ return '<i class="' + (i < idx ? 'past' : i === idx ? 'now' : '') + '"></i>'; }).join('');
+    var ask = q.reverse
+      ? '<div class="qask">이 용어의 뜻은?</div><div class="qterm">' + esc(q.t.name) + ' <small>' + esc(q.t.en) + '</small></div>'
+      : '<div class="qask">이 설명에 맞는 용어는?</div><div class="qdesc">' + esc(masked(q.t)) + '</div>';
+    body.innerHTML = '<div class="qprog">' + dots + '<span>' + (idx + 1) + ' / ' + N + ' · ' + tabName[q.t.tab] + '</span></div>' + ask
+      + '<div class="qopts">' + q.opts.map(function(o, i){ return '<button type="button" class="qopt' + (q.reverse ? ' long' : '') + '" data-i="' + i + '">' + esc(q.reverse ? masked(o, true) : o.name) + '</button>'; }).join('') + '</div><div id="qFb"></div>';
+    [].forEach.call(body.querySelectorAll('.qopt'), function(b){ b.addEventListener('click', function(){ answer(+b.getAttribute('data-i')); }); });
+  }
+  function answer(i){
+    var q = qs[idx], ok = q.opts[i] === q.t, btns = document.querySelectorAll('#qBody .qopt');
+    [].forEach.call(btns, function(b, k){ b.disabled = true; if(q.opts[k] === q.t) b.classList.add('right'); else if(k === i) b.classList.add('wrong'); });
+    if(ok) score++; else wrong.push(q.t);
+    var fb = document.getElementById('qFb');
+    fb.innerHTML = '<div class="qfb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '⭕ 정답!' : '❌ 아쉬워요') + '</b> <b>' + esc(q.t.name) + '</b> — ' + esc(q.t.mean) + '</div>'
+      + '<div class="qnav"><button type="button" class="ab" id="qCard">카드 보기</button><button type="button" class="btnp" id="qNext">' + (idx + 1 < N ? '다음 문제 →' : '결과 보기') + '</button></div>';
+    document.getElementById('qCard').addEventListener('click', function(){ goCard(q.t); });
+    document.getElementById('qNext').addEventListener('click', function(){ idx++; idx < N ? show() : finish(); });
+    document.getElementById('qNext').focus();
+  }
+  function goCard(t){ window.goTab(t.tab); t.el.classList.add('hit'); t.el.scrollIntoView({block:'center'}); setTimeout(function(){ t.el.classList.remove('hit'); }, 2500); }
+  function finish(){
+    var log = load(); log[today()] = Math.max(log[today()] || 0, score); save(log);
+    var body = document.getElementById('qBody'), msg = score === N ? '완벽해요! 🎉' : score >= 3 ? '잘했어요 👏' : '내일 또 도전해요 💪';
+    body.innerHTML = '<div class="qend"><div class="qscore">' + score + ' / ' + N + '</div><div>' + msg + '</div><div class="qmeta">🔥 연속 <b>' + streak(log) + '</b>일째</div></div>'
+      + (wrong.length ? '<div class="qask" style="margin-top:12px">틀린 용어 다시 보기</div><div class="qwrong">' + wrong.map(function(t, k){ return '<button type="button" class="chipf" data-k="' + k + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' : '')
+      + '<div class="qnav"><button type="button" class="ab" id="qMore">한 세트 더 풀기</button></div>';
+    [].forEach.call(body.querySelectorAll('.qwrong button'), function(b){ b.addEventListener('click', function(){ goCard(wrong[+b.getAttribute('data-k')]); }); });
+    document.getElementById('qMore').addEventListener('click', function(){ round++; window.startQuiz(true); });
+    var c = document.querySelector('.qtab .cnt'); if(c) c.textContent = '✓';
+  }
+  var c = document.querySelector('.qtab .cnt'); if(c) c.textContent = load()[today()] != null ? '✓' : N;
+  if(!document.getElementById('quiz').hidden) window.startQuiz();
 })();
 </script>
 
