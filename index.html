@@ -191,6 +191,11 @@ input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--navy
 .trn{width:44px;height:44px;border-radius:10px;background:var(--navy);transition:transform .6s ease, border-radius .6s ease}
 .trn.on{transform:translateX(90px) rotate(90deg);border-radius:50%}
 @media (prefers-reduced-motion:no-preference){ .live{animation:blink 1.4s ease-in-out infinite} @keyframes blink{50%{opacity:.3}} }
+.phone-n{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px}
+.phone-n b{display:block;font-size:11px;color:var(--sub);font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin:0 auto 4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--pick)}
+input[type=range]{width:100%}
 /* 상단 탭 */
 .mtabs{display:flex;gap:0;border-bottom:1px solid var(--line)}
 .mtabs button{border:0;background:none;color:var(--sub);font-size:16px;font-weight:800;padding:10px 18px;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -243,9 +248,10 @@ body.editing{padding-bottom:80px}
   <div class="mtabs" role="tablist" aria-label="용어 종류">
     <button type="button" role="tab" data-tab="ui" aria-selected="true">화면 용어 <span class="cnt"></span></button>
     <button type="button" role="tab" data-tab="dev" aria-selected="false">개발·데이터 <span class="cnt"></span></button>
+    <button type="button" role="tab" data-tab="crm" aria-selected="false">CRM·실험 <span class="cnt"></span></button>
   </div>
   <nav class="toc" aria-label="묶음 목록" id="toc">
-    <a href="#layout" data-tab="ui">레이아웃</a><a href="#pick" data-tab="ui">고르기</a><a href="#hold" data-tab="ui">담기</a><a href="#show" data-tab="ui">보여주기</a><a href="#tell" data-tab="ui">알려주기</a><a href="#move" data-tab="ui">움직임</a><a href="#design" data-tab="ui">디자인 기본</a><a href="#dev" data-tab="dev">개발 기본</a><a href="#data" data-tab="dev">데이터 · 분석</a>
+    <a href="#layout" data-tab="ui">레이아웃</a><a href="#pick" data-tab="ui">고르기</a><a href="#hold" data-tab="ui">담기</a><a href="#show" data-tab="ui">보여주기</a><a href="#tell" data-tab="ui">알려주기</a><a href="#move" data-tab="ui">움직임</a><a href="#design" data-tab="ui">디자인 기본</a><a href="#dev" data-tab="dev">개발 기본</a><a href="#data" data-tab="dev">데이터 · 분석</a><a href="#crm" data-tab="crm">CRM 기본</a><a href="#crm-msg" data-tab="crm">메시지 · 채널</a><a href="#crm-exp" data-tab="crm">실험 · 통계</a>
   </nav>
   <p class="hint">용어 이름을 누르면 복사돼요. 요청할 때 그대로 붙여 넣으면 돼요.</p>
   <div class="noresult" id="noresult" hidden="">찾는 용어가 없어요. 다른 말로 찾아보세요.</div>
@@ -764,12 +770,6 @@ body.editing{padding-bottom:80px}
         <div class="used"><b>자주 쓰는 곳</b><span>회원 목록</span><span>발송 대상 확인</span></div>
         <div class="say">"연락처는 가운데 네 자리 마스킹해줘"</div></article>
 
-      <article class="t"><h3>CRM · 내재화 <small>CRM · in-house</small></h3>
-        <div class="d"><div class="bubble">🛍️ 장바구니에 담은 상품이 지금 10% 할인 중이에요!</div></div>
-        <p class="mean"><b>CRM</b>은 고객을 묶어 관리하고 문자·푸시·알림톡을 보내는 일과 도구예요.<br><b>내재화</b>는 외부 솔루션을 빌려 쓰던 걸 직접 만들어 쓰는 것. 갈아타는 걸 <b>스위칭</b>이라고 해요.</p>
-        <div class="used"><b>자주 쓰는 곳</b><span>재구매 유도 메시지</span><span>장바구니 알림</span></div>
-        <div class="say">"외부 CRM 툴 대신 내재화해서 자동 발송 만들자"</div></article>
-
       <article class="t"><h3>쿼리 · SQL <small>query · SQL</small></h3>
         <div class="d"><div class="code" style="font-size:11px;white-space:pre-wrap"><span style="color:var(--pick)">SELECT</span> 브랜드, SUM(매출)
 <span style="color:var(--pick)">FROM</span> 주문
@@ -832,12 +832,211 @@ body.editing{padding-bottom:80px}
         <p class="mean">코호트는 같은 시기에 들어온 사람 묶음, 리텐션은 그 사람들이 다시 돌아오는 비율.<br>"11월 가입자의 4주 재방문율"처럼 써요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>재구매 분석</span><span>신규 고객 관리</span></div>
         <div class="say">"월별 가입 코호트로 리텐션 보여 주세요"</div></article>
+    </div>
+  </section>
+
+
+  <section class="grp" id="crm" data-tab="crm">
+    <h2>CRM 기본</h2>
+    <p>고객을 나누고, 오래 남게 하고, 다시 사게 만드는 일에 쓰는 말이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>CRM · 내재화 <small>CRM · in-house</small></h3>
+        <div class="d"><div class="bubble">🛍️ 장바구니에 담은 상품이 지금 10% 할인 중이에요!</div></div>
+        <p class="mean"><b>CRM</b>은 고객을 묶어 관리하고 문자·푸시·알림톡을 보내는 일과 도구예요.<br><b>내재화</b>는 외부 솔루션을 빌려 쓰던 걸 직접 만들어 쓰는 것. 갈아타는 걸 <b>스위칭</b>이라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>재구매 유도 메시지</span><span>장바구니 알림</span></div>
+        <div class="say">"외부 CRM 툴 대신 내재화해서 자동 발송 만들자"</div></article>
 
       <article class="t"><h3>세그먼트 <small>segment</small></h3>
         <div class="d"><span class="chipf" aria-pressed="true">20대 여성</span><span class="chipf" aria-pressed="true">첫 구매자</span><span class="chipf" aria-pressed="false">장바구니 이탈</span><span class="chipf" aria-pressed="false">VIP</span></div>
         <p class="mean">조건으로 묶은 고객 그룹.<br>CRM 메시지를 보낼 대상을 정하거나 그룹끼리 비교할 때 써요.</p>
         <div class="used"><b>자주 쓰는 곳</b><span>CRM 발송 대상</span><span>그룹 비교</span></div>
         <div class="say">"장바구니 이탈 세그먼트에만 쿠폰 보내 주세요"</div></article>
+
+      <article class="t"><h3>타겟팅 · 오디언스 <small>targeting · audience</small></h3>
+        <div class="d"><div class="flow"><span class="node">전체 회원 50만</span><span class="arr">→ 조건</span><span class="node hl">발송 대상 1.2만</span></div></div>
+        <p class="mean">메시지·광고를 누구에게 보낼지 고르는 것.<br>그렇게 골라 낸 사람 묶음을 오디언스(대상)라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>발송 대상 정하기</span><span>광고 대상</span></div>
+        <div class="say">"이번 쿠폰은 최근 30일 방문자만 타겟팅해 주세요"</div></article>
+
+      <article class="t"><h3>개인화 <small>personalization</small></h3>
+        <div class="d"><div class="bubble">🛍️ <b style="color:var(--pick)">지민</b>님이 본 <b style="color:var(--pick)">구찌 카드지갑</b>, 오늘 5% 더 내려갔어요</div></div>
+        <p class="mean">사람마다 다른 내용을 보여 주는 것.<br>이름·본 상품·관심 브랜드를 메시지에 끼워 넣으면 반응이 좋아져요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>푸시 문구</span><span>추천 상품</span></div>
+        <div class="say">"최근 본 상품 이름을 문구에 넣어 주세요"</div></article>
+
+      <article class="t"><h3>객단가 <small>AOV · average order value</small></h3>
+        <div class="d"><div class="kpi"><em>매출 ÷ 주문 수</em><b>32만 4천</b><i>▲ 지난달보다 1.8만</i></div></div>
+        <p class="mean">주문 한 건에 평균 얼마를 쓰는지.<br>매출을 주문 수로 나눠요. 고객 한 명 기준으로 보면 '인당 구매액'이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>프로모션 효과</span><span>쿠폰 기준 금액</span></div>
+        <div class="say">"쿠폰 쓴 주문이 객단가가 더 높았나요?"</div></article>
+
+      <article class="t"><h3>재구매율 <small>repurchase rate</small></h3>
+        <div class="d"><div class="kpi"><em>첫 구매자 100명 중</em><b>23명</b><i>90일 안에 다시 구매</i></div></div>
+        <p class="mean">한 번 산 사람 중 다시 산 사람의 비율.<br>"몇 일 안에"를 꼭 같이 정해야 비교할 수 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>첫 구매 후 관리</span><span>CRM 성과</span></div>
+        <div class="say">"첫 구매자 90일 재구매율 보여 주세요"</div></article>
+
+      <article class="t"><h3>고객 생애 가치 <small>LTV · lifetime value</small></h3>
+        <div class="d"><div class="bars" style="height:50px"><i style="height:30%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:74%"></i><i class="hi" style="height:100%"></i></div><span style="font-size:12px;color:var(--sub)">구매가 쌓일수록 ↑</span></div>
+        <p class="mean">한 고객이 우리와 거래하는 동안 가져다주는 돈의 합.<br>LTV가 높으면 처음 데려올 때 돈(광고비)을 더 써도 남아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>광고비 한도 정하기</span><span>VIP 관리</span></div>
+        <div class="say">"이 채널로 들어온 고객 LTV가 더 높나요?"</div></article>
+
+      <article class="t"><h3>RFM <small>recency · frequency · monetary</small></h3>
+        <div class="d" style="padding:8px"><table class="tbl"><thead><tr><th>고객</th><th>R 최근</th><th>F 횟수</th><th>M 금액</th></tr></thead><tbody><tr><td>A</td><td>3일 전</td><td class="n">12회</td><td class="n">480만</td></tr><tr><td>B</td><td>200일 전</td><td class="n">1회</td><td class="n">9만</td></tr></tbody></table></div>
+        <p class="mean">고객을 최근에 샀는지·자주 샀는지·많이 썼는지 세 가지로 나누는 방법.<br>A는 VIP, B는 잃어 가는 고객이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>고객 등급</span><span>세그먼트 만들기</span></div>
+        <div class="say">"RFM으로 고객 나눠서 등급별로 다르게 보내요"</div></article>
+
+      <article class="t"><h3>이탈 · 휴면 <small>churn · dormant</small></h3>
+        <div class="d"><span class="badge" style="background:var(--okbg);color:var(--ok)">활성</span><span class="arr">→</span><span class="badge" style="background:var(--og);color:var(--orange)">이탈 위험</span><span class="arr">→</span><span class="badge" style="background:var(--soft);color:var(--sub);border:1px solid var(--line)">휴면</span></div>
+        <p class="mean">이탈은 더 이상 찾아오지 않게 된 것, 휴면은 오랫동안 활동이 없는 상태.<br>완전히 떠나기 전에 다시 부르는 메시지를 '윈백'이라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>윈백 쿠폰</span><span>이탈 예측</span></div>
+        <div class="say">"60일 미방문 고객에게 윈백 메시지 보내요"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="crm-msg" data-tab="crm">
+    <h2>메시지 · 채널</h2>
+    <p>고객에게 무엇을, 어디로, 언제 보낼지 정할 때 쓰는 말이에요.</p>
+    <div class="grid">
+      <article class="t"><h3>푸시 알림 <small>push notification</small></h3>
+        <div class="d"><div class="phone-n"><b>쇼핑앱 · 지금</b>장바구니 상품이 품절 임박이에요 ⏳</div></div>
+        <p class="mean">앱을 안 켜도 휴대폰 화면 위에 뜨는 알림.<br>앱을 설치하고 알림을 허용한 사람에게만 가요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>할인 알림</span><span>장바구니 알림</span></div>
+        <div class="say">"품절 임박 상품은 푸시로 알려 주세요"</div></article>
+
+      <article class="t"><h3>앱 내 메시지 · 팝업 <small>in-app message</small></h3>
+        <div class="d"><div class="cardx" style="text-align:center;border:1px solid var(--navy)"><b>첫 구매 10% 쿠폰 🎁</b><button class="btnp" type="button" style="margin-top:6px">받기</button></div></div>
+        <p class="mean">앱을 쓰는 중에 화면 안에 뜨는 안내·팝업.<br>푸시와 달리 앱을 켠 사람에게만 보여요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>쿠폰 안내</span><span>이벤트 공지</span></div>
+        <div class="say">"앱 열면 첫 구매 쿠폰 팝업 띄워 주세요"</div></article>
+
+      <article class="t"><h3>알림톡 · 친구톡 · 문자 <small>alimtalk · SMS · LMS</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:4px;font-size:12px"><div class="node" style="font-weight:500">💬 알림톡 · 주문·배송 같은 정보성만</div><div class="node" style="font-weight:500">💬 친구톡 · 채널 친구에게 광고 가능</div><div class="node" style="font-weight:500">✉️ 문자 · 짧으면 SMS, 길면 LMS</div></div>
+        <p class="mean">카카오톡·문자로 보내는 메시지 종류.<br>알림톡은 광고를 실을 수 없고, 광고는 친구톡이나 문자로 보내요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>주문 안내</span><span>광고 메시지</span></div>
+        <div class="say">"이건 광고라 알림톡 말고 친구톡으로 보내요"</div></article>
+
+      <article class="t"><h3>수신 동의 · 옵트인 <small>opt-in · opt-out</small></h3>
+        <div class="d" style="flex-direction:column;align-items:flex-start;gap:6px;font-size:12.5px"><div style="display:flex;gap:8px;align-items:center"><button class="sw" type="button" role="switch" aria-checked="true" id="optSw" aria-label="광고 수신 동의"></button><span>광고성 알림 받기 · <b id="optT">동의</b></span></div><span style="color:var(--sub)" id="optM">발송 대상에 포함돼요</span></div>
+        <p class="mean">광고 메시지를 받겠다고 동의한 것이 옵트인, 그만 받겠다고 한 것이 옵트아웃.<br>광고는 동의한 사람에게만 보내고, 앞에 (광고) 표기와 수신 거부 방법을 넣어야 해요. 밤 9시~아침 8시 발송은 따로 동의가 필요해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>발송 대상 거르기</span><span>문구 검수</span></div>
+        <div class="say">"수신 동의한 사람만 대상으로 뽑아 주세요"</div></article>
+
+      <article class="t"><h3>시나리오 · 자동 발송 <small>journey · automation</small></h3>
+        <div class="d"><div class="flow"><span class="node">가입</span><span class="arr">→ 1일</span><span class="node">환영 쿠폰</span><span class="arr">→ 7일 미구매</span><span class="node hl">리마인드</span></div></div>
+        <p class="mean">조건과 순서를 미리 짜 두면 고객 행동에 맞춰 알아서 보내는 흐름.<br>한 번 만들어 두면 매일 사람이 보내지 않아도 돼요. '여정'이라고도 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>신규 가입 환영</span><span>장바구니 리마인드</span></div>
+        <div class="say">"가입 후 7일 미구매면 자동으로 쿠폰 가게 해 주세요"</div></article>
+
+      <article class="t"><h3>트리거 <small>trigger</small></h3>
+        <div class="d"><span class="node">🛒 장바구니 담음</span><span class="arr">⚡</span><span class="node hl">발송 시작</span></div>
+        <p class="mean">자동 발송을 시작시키는 고객의 행동이나 조건.<br>"장바구니에 담으면", "생일이 되면"처럼 정해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>시나리오 만들기</span></div>
+        <div class="say">"트리거는 상세페이지 3번 본 사람으로 해요"</div></article>
+
+      <article class="t"><h3>오픈율 · 클릭률 <small>open rate · CTR</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:3px;font-size:11.5px"><div class="fn" style="width:100%">발송 10,000</div><div class="fn" style="width:42%">열어 봄 1,800 · 18%</div><div class="fn" style="width:22%">클릭 420 · 4.2%</div></div>
+        <p class="mean">보낸 메시지를 몇 명이 열어 봤는지가 오픈율, 그 안의 링크를 몇 명이 눌렀는지가 클릭률.<br>그다음 구매까지 이어진 비율이 전환율이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>문구 비교</span><span>발송 성과</span></div>
+        <div class="say">"이번 푸시 오픈율이 평소보다 낮았나요?"</div></article>
+
+      <article class="t"><h3>발송 빈도 제한 · 피로도 <small>frequency cap · fatigue</small></h3>
+        <div class="d" style="gap:6px;font-size:12px"><span class="node">🔔 1건</span><span class="node">🔔 2건</span><span class="node" style="text-decoration:line-through;opacity:.5">🔔 3건</span><span style="color:var(--sub)">하루 최대 2건</span></div>
+        <p class="mean">한 사람에게 너무 자주 보내지 않도록 횟수를 막아 두는 것.<br>너무 많이 받으면 귀찮아서 알림을 끄거나 앱을 지워요. 이걸 피로도라고 해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>발송 계획</span><span>수신 거부 관리</span></div>
+        <div class="say">"한 사람당 하루 2건까지만 가게 막아 주세요"</div></article>
+
+      <article class="t"><h3>딥링크 <small>deep link</small></h3>
+        <div class="d"><div class="flow"><span class="node">푸시 누름</span><span class="arr">→</span><span class="node hl">앱 상품 페이지로 바로</span></div></div>
+        <p class="mean">눌렀을 때 앱 첫 화면이 아니라 원하는 페이지로 바로 여는 링크.<br>잘못 걸리면 첫 화면만 열려서 구매로 잘 안 이어져요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>푸시 링크</span><span>광고 랜딩</span></div>
+        <div class="say">"푸시 누르면 상품 상세로 딥링크 걸어 주세요"</div></article>
+
+      <article class="t"><h3>쿠폰 사용률 <small>coupon redemption</small></h3>
+        <div class="d"><div class="kpi"><em>쿠폰 받은 사람 2,000명</em><b>9.5%</b><i>190명이 사용</i></div></div>
+        <p class="mean">받은 쿠폰 중 실제로 쓴 비율.<br>쿠폰이 없어도 샀을 사람까지 섞여 있어서, 진짜 효과는 대조군과 비교해야 알아요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>프로모션 결과</span><span>할인 비용 확인</span></div>
+        <div class="say">"쿠폰 사용률 말고 대조군 대비 증분으로 봐 주세요"</div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="crm-exp" data-tab="crm">
+    <h2>실험 · 통계</h2>
+    <p>"진짜 효과가 있었나?"를 숫자로 확인할 때 쓰는 말이에요. 피밸류(p값)도 여기 있어요.</p>
+    <div class="grid">
+      <article class="t"><h3>A/B 테스트 <small>A/B test</small></h3>
+        <div class="d" style="gap:10px"><div class="kpi"><em>A · 할인율 강조</em><b>2.4%</b></div><div class="kpi" style="box-shadow:0 0 0 1.5px var(--navy)"><em>B · 품절 임박 강조</em><b>3.1%</b><i>B 승 🏆</i></div></div>
+        <p class="mean">사람을 무작위로 둘로 나눠 서로 다른 버전을 보여 주고 결과를 비교하는 실험.<br>한 번에 한 가지만 다르게 해야 무엇 때문인지 알 수 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>문구 비교</span><span>쿠폰 금액 비교</span></div>
+        <div class="say">"문구 두 개로 A/B 테스트 해 봐요"</div></article>
+
+      <article class="t"><h3>실험군 · 대조군 <small>treatment · control</small></h3>
+        <div class="d"><span class="node hl">실험군 · 쿠폰 줌</span><span class="arr">vs</span><span class="node">대조군 · 안 줌</span></div>
+        <p class="mean">무언가를 해 준 그룹이 실험군, 아무것도 안 한 비교용 그룹이 대조군.<br>대조군이 없으면 원래 살 사람이 산 건지 알 수 없어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>쿠폰 효과 측정</span><span>CRM 성과</span></div>
+        <div class="say">"대조군 10%는 쿠폰 안 보내고 남겨 주세요"</div></article>
+
+      <article class="t"><h3>홀드아웃 <small>holdout</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:4px;font-size:11.5px"><div style="display:flex;height:22px;border-radius:6px;overflow:hidden"><div style="flex:9;background:var(--navy);color:var(--on);padding:3px 8px;font-weight:700">발송 90%</div><div style="flex:1;background:var(--line);color:var(--sub);padding:3px 4px;text-align:center">10%</div></div><span style="color:var(--sub)">10%는 일부러 안 보내고 남겨 둠</span></div>
+        <p class="mean">효과를 재려고 일부러 아무것도 보내지 않고 떼어 두는 그룹.<br>대조군과 같은 뜻으로, 오래 돌리는 자동 발송에서 주로 이렇게 불러요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>자동 발송 성과</span></div>
+        <div class="say">"시나리오마다 홀드아웃 5% 걸어 주세요"</div></article>
+
+      <article class="t"><h3>증분 · 업리프트 <small>incrementality · uplift</small></h3>
+        <div class="d" style="gap:14px;align-items:flex-end"><div style="text-align:center;font-size:11.5px"><div style="width:44px;height:48px;background:var(--line);border-radius:4px 4px 0 0"></div>대조군 2.0%</div><div style="text-align:center;font-size:11.5px"><div style="width:44px;height:62px;background:linear-gradient(var(--navy) 0 23%,#4E4170 23%);border-radius:4px 4px 0 0"></div>실험군 2.6%</div><span style="font-size:12px;color:var(--pick);font-weight:700">↑ 0.6%p 가<br>진짜 효과</span></div>
+        <p class="mean">해 준 것 때문에 '추가로' 생긴 결과만 따로 떼어 본 것.<br>실험군 결과에서 대조군 결과를 빼서 구해요. 쿠폰 쓴 사람 전부가 쿠폰 덕분은 아니에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>쿠폰·광고 효과</span><span>예산 판단</span></div>
+        <div class="say">"매출 말고 증분 매출로 보고해 주세요"</div></article>
+
+      <article class="t"><h3>가설 <small>hypothesis</small></h3>
+        <div class="d"><div class="bubble">💡 "품절 임박 문구가 할인율 문구보다 클릭을 더 받을 것이다"</div></div>
+        <p class="mean">실험 전에 미리 세워 두는 '이럴 것이다'라는 예상.<br>무엇을 바꾸면 어떤 숫자가 움직일지 적어 두어야 결과를 해석할 수 있어요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>실험 기획</span><span>보고서 첫머리</span></div>
+        <div class="say">"실험 전에 가설이랑 볼 지표부터 정해요"</div></article>
+
+      <article class="t"><h3>p값 · 피밸류 <small>p-value</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:6px;font-size:12px"><div style="display:flex;justify-content:space-between"><span>차이: A 2.4% vs B <b id="pvB">3.1</b>%</span><b id="pvV" style="font-family:var(--f-mono)"></b></div><input type="range" id="pvS" min="24" max="40" value="31" aria-label="B 전환율"><div class="prog" style="position:relative"><i id="pvBar" style="background:var(--navy)"></i><span style="position:absolute;left:5%;top:-2px;bottom:-2px;width:2px;background:var(--pink)"></span></div><span id="pvM" style="color:var(--sub)"></span></div>
+        <p class="mean">"사실은 차이가 없는데 우연히 이만큼 차이가 났을 가능성"을 나타낸 숫자.<br>작을수록 우연이 아닐 가능성이 커요. 보통 0.05(5%)보다 작으면 "유의하다"고 해요. 위 막대를 끌어 차이를 키워 보세요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>A/B 테스트 결과</span><span>보고서 근거</span></div>
+        <div class="say">"이 차이 p값 얼마예요? 0.05 안 넘어요?"</div></article>
+
+      <article class="t"><h3>통계적 유의성 <small>statistical significance</small></h3>
+        <div class="d" style="gap:8px"><span class="badge" style="background:var(--okbg);color:var(--ok)">p = 0.01 · 유의함</span><span class="badge" style="background:var(--og);color:var(--orange)">p = 0.24 · 유의하지 않음</span></div>
+        <p class="mean">차이가 우연으로 보기 어려울 만큼 크다는 판정.<br>"유의하지 않다"는 효과가 없다는 뜻이 아니라, 아직 차이를 확신할 근거가 부족하다는 뜻이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>실험 결론</span></div>
+        <div class="say">"아직 유의하지 않으니 일주일 더 돌려 봐요"</div></article>
+
+      <article class="t"><h3>신뢰구간 <small>confidence interval</small></h3>
+        <div class="d" style="flex-direction:column;align-items:stretch;gap:4px;font-size:12px"><div style="position:relative;height:24px"><div style="position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)"></div><div style="position:absolute;left:25%;width:45%;top:6px;height:12px;background:rgba(154,123,214,.35);border:1.5px solid var(--navy);border-radius:6px"></div><div style="position:absolute;left:47%;top:3px;width:3px;height:18px;background:var(--pick)"></div></div><div style="display:flex;justify-content:space-between;color:var(--sub)"><span>+0.2%p</span><b style="color:var(--ink)">+0.6%p</b><span>+1.0%p</span></div></div>
+        <p class="mean">진짜 값이 들어 있을 만한 범위.<br>"효과는 +0.6%p, 아마 +0.2~+1.0%p 사이"처럼 써요. 범위가 0을 걸치면 효과가 없을 수도 있다는 뜻이에요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>실험 결과 보고</span></div>
+        <div class="say">"효과 숫자 옆에 신뢰구간도 같이 적어 주세요"</div></article>
+
+      <article class="t"><h3>표본 크기 <small>sample size</small></h3>
+        <div class="d" style="gap:16px;font-size:11.5px;color:var(--sub)"><div style="text-align:center"><div class="dots" style="width:40px"><i></i><i></i><i></i><i></i><i></i><i></i></div>6명 · 운일 수도</div><div style="text-align:center"><div class="dots" style="width:96px" id="dotsBig"></div>많이 · 믿을 만함</div></div>
+        <p class="mean">실험에 들어간 사람 수.<br>너무 적으면 차이가 커 보여도 우연일 수 있어요. 필요한 인원을 실험 전에 미리 계산해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>실험 기간 정하기</span><span>대조군 비율</span></div>
+        <div class="say">"유의하게 보려면 몇 명이 필요해요?"</div></article>
+
+      <article class="t"><h3>평균 · 중앙값 <small>mean · median</small></h3>
+        <div class="d" style="flex-direction:column;gap:6px;font-size:12px"><div style="display:flex;gap:4px;font-family:var(--f-mono)"><span class="node">3만</span><span class="node">4만</span><span class="node">5만</span><span class="node">6만</span><span class="node" style="border-color:var(--pink);color:var(--pink)">300만</span></div><div><b>평균 63.6만</b> <span style="color:var(--sub)">vs</span> <b style="color:var(--pick)">중앙값 5만</b></div></div>
+        <p class="mean">평균은 다 더해서 나눈 값, 중앙값은 줄 세웠을 때 한가운데 값.<br>큰 금액 하나가 끼면 평균이 확 뛰어서, 명품처럼 금액 차이가 큰 데이터는 중앙값도 같이 봐요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>객단가</span><span>구매 금액 분석</span></div>
+        <div class="say">"평균 말고 중앙값도 같이 보여 주세요"</div></article>
+
+      <article class="t"><h3>이상치 <small>outlier</small></h3>
+        <div class="d"><svg viewBox="0 0 220 60" width="100%" style="max-width:220px" aria-label="점 그래프"><g fill="currentColor" style="color:var(--pick)"><circle cx="20" cy="44" r="4"/><circle cx="40" cy="40" r="4"/><circle cx="60" cy="42" r="4"/><circle cx="80" cy="38" r="4"/><circle cx="100" cy="41" r="4"/><circle cx="120" cy="37" r="4"/><circle cx="140" cy="39" r="4"/><circle cx="160" cy="36" r="4"/></g><circle cx="190" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--pink)"/><text x="160" y="58" font-size="10" fill="currentColor" style="color:var(--sub)">혼자 튀는 값</text></svg></div>
+        <p class="mean">다른 값들과 동떨어지게 크거나 작은 값.<br>대량 주문 한 건이나 집계 오류일 수 있어서, 분석 전에 따로 확인하고 뺄지 정해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>매출 급등 확인</span><span>데이터 검수</span></div>
+        <div class="say">"그날 매출 튄 거 이상치인지 확인해 주세요"</div></article>
+
+      <article class="t"><h3>상관관계 · 인과관계 <small>correlation · causation</small></h3>
+        <div class="d"><div class="flow"><span class="node">🍦 아이스크림 판매 ↑</span><span class="arr">⇄ 같이 오름</span><span class="node">🏊 물놀이 사고 ↑</span></div><span style="font-size:12px;color:var(--sub);width:100%;text-align:center">진짜 원인은 ☀ 더위</span></div>
+        <p class="mean">상관은 두 숫자가 같이 움직이는 것, 인과는 하나가 다른 하나를 일으키는 것.<br>같이 움직인다고 원인이라고 할 수는 없어서, 원인을 말하려면 대조군 실험이 필요해요.</p>
+        <div class="used"><b>자주 쓰는 곳</b><span>성과 해석</span><span>보고서 결론</span></div>
+        <div class="say">"같이 오른 건 맞는데, 이게 원인이라고 할 수 있나요?"</div></article>
     </div>
   </section>
 
@@ -955,6 +1154,27 @@ body.editing{padding-bottom:80px}
   setInterval(function(){ pv = pv >= 100 ? 0 : Math.min(100, pv + 17); prg.style.width = pv + '%'; prgV.textContent = pv + '%'; }, 700);
   var trn = document.getElementById('trn'); setInterval(function(){ trn.classList.toggle('on'); }, 1400);
 
+  // 수신 동의 스위치
+  var optSw = document.getElementById('optSw');
+  optSw.addEventListener('click', function(){ var on = optSw.getAttribute('aria-checked') !== 'true'; optSw.setAttribute('aria-checked', String(on));
+    document.getElementById('optT').textContent = on ? '동의' : '거부'; document.getElementById('optM').textContent = on ? '발송 대상에 포함돼요' : '광고 메시지를 보내면 안 돼요'; });
+
+  // 표본 크기 점
+  document.getElementById('dotsBig').innerHTML = new Array(61).join('<i></i>');
+
+  // p값: 그룹당 6,000명, A 2.4% 고정, B를 바꿔 가며 두 비율 차이 검정(양측)
+  var pvS = document.getElementById('pvS');
+  function phi(z){ var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+  function pvCalc(){
+    var n = 6000, a = 0.024, b = pvS.value / 1000, pool = (a + b) / 2, se = Math.sqrt(pool * (1 - pool) * 2 / n), z = (b - a) / se, p = 2 * (1 - phi(Math.abs(z)));
+    document.getElementById('pvB').textContent = (b * 100).toFixed(1);
+    document.getElementById('pvV').textContent = 'p = ' + (p < 0.001 ? '0.001 미만' : p.toFixed(3));
+    document.getElementById('pvBar').style.width = Math.max(1, Math.min(100, p * 100)) + '%';
+    document.getElementById('pvM').innerHTML = (p < 0.05 ? '<b style="color:var(--ok)">0.05보다 작음 → 우연으로 보기 어려움(유의)</b>' : '<b style="color:var(--orange)">0.05 이상 → 우연일 수도 있음</b>') + ' · 그룹당 6,000명 기준 · 분홍 선 = 0.05';
+  }
+  pvS.addEventListener('input', pvCalc); pvCalc();
+
   autoplay(md, mdBtn, function(){ openModal(true); }, 4200);
   autoplay(ts, tsBtn, showToast, 3200);
   autoplay(apiBtn.parentNode, apiBtn, callApi, 3800);
@@ -984,7 +1204,7 @@ body.editing{padding-bottom:80px}
 
   // 상단 탭: 화면 용어 / 개발·데이터. 검색할 때는 두 탭을 모두 뒤진다
   var q = document.getElementById('q'), nr = document.getElementById('noresult'), toc = document.getElementById('toc');
-  var mt = document.querySelector('.mtabs'), curTab = /dev|data/.test(location.hash) ? 'dev' : 'ui';
+  var mt = document.querySelector('.mtabs'), curTab = /crm/.test(location.hash) ? 'crm' : /dev|data/.test(location.hash) ? 'dev' : 'ui';
   function tabOf(g){ return g.getAttribute('data-tab') || 'ui'; }
   [].forEach.call(mt.querySelectorAll('button'), function(b){
     var tab = b.getAttribute('data-tab'), n = 0;
